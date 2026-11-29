@@ -97,7 +97,7 @@ function parseTypes(text) {
     const close = matchBrace(text, open);
     const body = text.slice(open + 1, close);
     const props = splitTop(body, ";").map((member) => {
-      const mm = member.match(/^(\w+)(\??):\s*([\s\S]+)$/);
+      const mm = member.replace(/^\/\*\*[\s\S]*?\*\/\s*/, "").match(/^(\w+)(\??):\s*([\s\S]+)$/);
       if (!mm) return null;
       return { name: mm[1], optional: mm[2] === "?", type: mm[3].replace(/\s+/g, " ").trim() };
     }).filter(Boolean);

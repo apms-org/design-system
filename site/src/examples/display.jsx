@@ -137,7 +137,7 @@ export function Meter_Scores() {
 export function CodeBlock_Config() {
   return (
     <Stack width={520}>
-      <CodeBlock label="Manual setup · any MCP client" maxHeight={180}>{JSON.stringify({ mcpServers: { apm: { command: "pm", args: ["mcp", "serve", "--token", "<your token>"] } } }, null, 2)}</CodeBlock>
+      <CodeBlock label="claude_desktop_config.json" maxHeight={180}>{JSON.stringify({ mcpServers: { apm: { command: "pm", args: ["mcp", "serve", "--client", "claude-desktop"] } } }, null, 2)}</CodeBlock>
     </Stack>
   );
 }

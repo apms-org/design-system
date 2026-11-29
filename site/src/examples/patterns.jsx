@@ -1,4 +1,4 @@
-const { Mark, PasswordInput, Button, Icon, NavItem, SearchField, ItemRow, ItemIcon, Badge, FieldGroup, SecretField, StrengthMeter, Toast, Kbd, Command, PageHeader, Card, SettingRow, Status, copyText } = window.APM;
+const { Mark, Avatar, PasswordInput, Button, Icon, NavItem, SearchField, ItemRow, ItemIcon, Badge, FieldGroup, SecretField, StrengthMeter, Toast, Kbd, Command, PageHeader, Card, SettingRow, Status, copyText } = window.APM;
 
 export function Pattern_LockCard() {
   return (
@@ -11,7 +11,7 @@ export function Pattern_LockCard() {
         <div className="pat-lock-or">or</div>
         <Button size="lg" block icon="fingerprint">Unlock with Touch ID</Button>
       </div>
-      <div className="pat-lock-idle"><Icon name="clock" size={13} />Locked after a period of inactivity</div>
+      <div className="pat-lock-idle"><Avatar name="Maya Lee" size={16} />Signed in as maya.lee@example.com</div>
     </div>
   );
 }

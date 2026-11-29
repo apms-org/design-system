@@ -9,7 +9,7 @@ export function NavItem_Sidebar() {
       <NavItem icon="layers" label="All items" count={21} active />
       <NavItem icon="star" label="Favorites" count={4} />
       <NavItem icon="timer" label="Authenticator" count={6} />
-      <NavItem icon="shield-alert" label="Watchtower" badge={{ tone: "warning", text: "3" }} />
+      <NavItem icon="shield-alert" label="Watchtower" badge={{ tone: "warning", text: "3" }} dot={{ tone: "warning", label: "2 activity events to review" }} />
       <NavItem icon="trash-2" label="Trash" count={2} />
       <NavItem icon="lock" label="Lock vault" kbd="⌘ L" />
     </Stack>
@@ -96,7 +96,7 @@ export function Stepper_Spread() {
 }
 
 export const specs = {
-  NavItem_Sidebar: { caption: "Counts in `text-tertiary`, a `warning` badge for Watchtower, a shortcut for Lock vault.", span: "half", stage: "subtle" },
+  NavItem_Sidebar: { caption: "Counts in `text-tertiary`, a `warning` badge and an activity `dot` for Watchtower, a shortcut for Lock vault.", span: "half", stage: "subtle" },
   NavItem_Types: { caption: "One icon per item type, the same icons as the tiles.", span: "half", stage: "subtle" },
   Tabs_Basic: { caption: "Underline tabs with a sliding `text` bar.", span: "half" },
   Tabs_Counts: { caption: "Add `count` when the number helps choose.", span: "half" },

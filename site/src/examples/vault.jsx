@@ -1,6 +1,7 @@
 import { Row, Stack, Grid } from "../lib/ui.jsx";
 
-const { ItemRow, ItemIcon, SecretField, FieldGroup, TotpCode, StrengthMeter } = window.APM;
+const { ItemRow, ItemIcon, SecretField, FieldGroup, TotpCode, StrengthMeter, TouchIdGlyph, Button } = window.APM;
+const { useRef } = React;
 
 const icons = {
   "vercel.com": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 65'%3E%3Cpath d='M38 0 76 65H0z' fill='%23000'/%3E%3C/svg%3E",
@@ -133,6 +134,39 @@ export function StrengthMeter_Scores() {
   );
 }
 
+export function TouchIdGlyph_States() {
+  const glyph = useRef(null);
+  const dimmed = useRef(false);
+  const run = (name) => () => {
+    const g = glyph.current;
+    if (name === "dim") { dimmed.current = !dimmed.current; g.dim(dimmed.current); return; }
+    if (name === "reset") dimmed.current = false;
+    g[name]();
+  };
+  return (
+    <Stack gap={20} align="center">
+      <TouchIdGlyph ref={glyph} label="Touch ID" />
+      <Row gap={8}>
+        <Button size="sm" onClick={run("scan")}>Scan</Button>
+        <Button size="sm" onClick={run("tick")}>Tick</Button>
+        <Button size="sm" onClick={run("fail")}>Fail</Button>
+        <Button size="sm" onClick={run("dim")}>Dim</Button>
+        <Button size="sm" variant="ghost" onClick={run("reset")}>Reset</Button>
+      </Row>
+    </Stack>
+  );
+}
+
+export function TouchIdGlyph_Sizes() {
+  return (
+    <Row gap={32} align="center">
+      <TouchIdGlyph size={60} />
+      <TouchIdGlyph size={40} />
+      <TouchIdGlyph size={24} />
+    </Row>
+  );
+}
+
 export const specs = {
   ItemRow_List: { caption: "56px rows inset 8px from the pane edge. The selected row takes `fill-active`. Logins pass `src` for the site's logo.", span: "half", stage: "subtle" },
   ItemRow_Flags: { caption: "A `warning` or `danger` triangle for Watchtower, a star for favorites, `mono` subtitles for machine values.", span: "half", stage: "subtle" },
@@ -143,7 +177,9 @@ export const specs = {
   SecretField_Login: { caption: "Hover a row for its actions. Click a value to copy it. The code is live, computed with WebCrypto.", stage: "plain" },
   SecretField_Revealed: { caption: "Revealed passwords color digits `accent` and symbols `warning`. Read-only facts pass `copyable={false}`.", stage: "plain" },
   TotpCode_Sizes: { caption: "`md` inside field rows, `lg` in the Authenticator view, and a static `code` fallback. The ring turns `warning` for the last 7 seconds." },
-  StrengthMeter_Scores: { caption: "Bars, word and entropy carry the meaning together. `detail` gives the reason." }
+  StrengthMeter_Scores: { caption: "Bars, word and entropy carry the meaning together. `detail` gives the reason." },
+  TouchIdGlyph_States: { title: "States", caption: "`scan()` after a recognized finger, `tick()` for a click or Space, `fail()` for a wrong finger, `dim(true)` after 3 tries.", height: 220 },
+  TouchIdGlyph_Sizes: { caption: "60px in the approval sheet. The glyph is a vector, so it stays sharp at any size.", height: 140 }
 };
 
 export const notes = {
@@ -166,5 +202,9 @@ export const notes = {
   StrengthMeter: {
     do: ["Place it directly under the password value.", "Give the reason in `detail`: reused, old or short."],
     dont: ["Use color alone; the word and bars say the same thing.", "Show a score for values that are not passwords."]
+  },
+  TouchIdGlyph: {
+    do: ["Play `scan()` only after macOS has recognized the finger.", "Pair `fail()` with a caption that says what to do next."],
+    dont: ["Recolor the glyph; the pink is how people recognize Touch ID.", "Use it as decoration where Touch ID cannot be used."]
   }
 };

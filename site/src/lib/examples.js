@@ -8,8 +8,9 @@ import * as overlays from "../examples/overlays.jsx";
 import * as brand from "../examples/brand.jsx";
 import * as patterns from "../examples/patterns.jsx";
 import * as extension from "../examples/extension.jsx";
+import * as watchtower from "../examples/watchtower.jsx";
 
-const MODULES = [actions, inputs, navigation, vault, display, overlays, brand, patterns, extension];
+const MODULES = [actions, inputs, navigation, vault, display, overlays, brand, patterns, extension, watchtower];
 const FNS = {};
 const SPECS = {};
 export const NOTES = {};

@@ -38,7 +38,7 @@ export function PasswordInput_States() {
     <Grid cols={2}>
       <PasswordInput />
       <PasswordInput defaultValue="correct horse battery" hint="Caps Lock is detected as you type." />
-      <PasswordInput defaultValue="hunter2" error="Incorrect password. 4 attempts left before a wait." invalid />
+      <PasswordInput defaultValue="hunter2" error="That password isn't right." invalid />
       <PasswordInput defaultValue="correct horse battery" busy />
     </Grid>
   );
@@ -115,6 +115,37 @@ export function SegmentedControl_Icons() {
         { value: "light", label: "Light", icon: "sun" },
         { value: "dark", label: "Dark", icon: "moon" },
         { value: "system", label: "System", icon: "monitor" }
+      ]}
+    />
+  );
+}
+
+function SegTile({ name }) {
+  return <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 16, height: 16, borderRadius: 4, background: "var(--fill-active)", color: "var(--text-secondary)", fontSize: 10, lineHeight: "16px", fontWeight: 600 }}>{name[0]}</span>;
+}
+
+export function SegmentedControl_More() {
+  const [pick, setPick] = useState("claude-code");
+  const app = (value, label) => ({ value, label, media: <SegTile name={label} /> });
+  return (
+    <SegmentedControl
+      label="Assistant"
+      value={pick}
+      onChange={setPick}
+      options={[app("claude-code", "Claude Code"), app("cursor", "Cursor"), app("vscode", "VS Code"), app("codex", "Codex")]}
+      more={[app("claude-desktop", "Claude Desktop"), app("windsurf", "Windsurf"), app("zed", "Zed"), app("cline", "Cline")]}
+    />
+  );
+}
+
+export function SegmentedControl_Disabled() {
+  return (
+    <SegmentedControl
+      label="Approve with"
+      defaultValue="any"
+      options={[
+        { value: "any", label: "Touch ID or click" },
+        { value: "touchid", label: "Touch ID only", disabled: true, title: "This Mac has no Touch ID." }
       ]}
     />
   );
@@ -222,6 +253,8 @@ export const specs = {
   Switch_States: { caption: "Applies immediately. On is ink.", span: "half" },
   SegmentedControl_Text: { caption: "Two to five options, short labels.", span: "half" },
   SegmentedControl_Icons: { caption: "Add icons only when every option has one.", span: "half" },
+  SegmentedControl_More: { caption: "`media` leads each option with a 16px node, here a stand-in for an app's logo. The rest open from More; a pick from there takes over the segment. Settings, MCP picks the assistant this way.", height: 240, align: "flex-start", pad: "32px 20px", overflow: true },
+  SegmentedControl_Disabled: { caption: "A choice this Mac can't make stays visible but disabled, with the reason in its title and in the row's description.", span: "half" },
   Slider_Length: { caption: "Always show the current value next to it in `mono`.", span: "half" },
   Chip_Filters: { caption: "Filter a log by kind. The selected chip turns ink.", span: "half" },
   Chip_Presets: { caption: "Preset chips act once and have no selected state.", span: "half" },
@@ -246,7 +279,7 @@ export const notes = {
     dont: ["Use the placeholder as the only label on forms with several fields.", "Show an error before the person has finished typing."]
   },
   PasswordInput: {
-    do: ["Use it for the master password only.", "State attempts left and the wait in the error line."],
+    do: ["Use it for the master password only.", "Say the password is wrong in the error line and count down any wait with `disabled` on."],
     dont: ["Clear the field on a wrong password; shake it and keep the value selected.", "Use it for item passwords; those live in `SecretField`."]
   },
   SearchField: {
@@ -270,8 +303,8 @@ export const notes = {
     dont: ["Ask for confirmation after a switch flips.", "Use a switch inside a form that has a Save button."]
   },
   SegmentedControl: {
-    do: ["Use it for 2 to 5 mutually exclusive views or values.", "Keep labels to one short word where possible."],
-    dont: ["Mix options with and without icons.", "Use it for navigation between pages."]
+    do: ["Use it for 2 to 5 mutually exclusive views or values.", "Keep labels to one short word where possible.", "Put the rest in `more` when the list is longer, and show fewer before More when they don't fit."],
+    dont: ["Mix options with and without icons or media.", "Use it for navigation between pages.", "Cut a label to make it fit."]
   },
   Slider: {
     do: ["Show the live value in `mono` right next to the track.", "Pick bounds that are always safe, such as 8 to 64."],
