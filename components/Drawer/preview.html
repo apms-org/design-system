@@ -1,0 +1,17 @@
+<!-- @dsCard group="Overlays" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Drawer</title></head>
+<body>
+<div id="root" style="display:flex;justify-content:flex-end;height:396px;padding:12px;box-sizing:border-box"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h(A.Drawer,{layer:'none',width:400,name:'GitHub',title:'GitHub',description:'Login · work · github.com',onClose:function(){},
+  actions:h(A.IconButton,{icon:'arrow-up-right',label:'Open item'}),meta:'2 problems, 1 fix',metaEnd:['Fixing all of them: ',h('b',{key:'b'},'+6')]},
+  h(A.FixStep,{n:1,primary:true,title:'Change the password',impact:6,actions:h(A.Button,{size:'sm',variant:'primary',icon:'key-round'},'Change password')},
+    h(A.ProblemList,null,
+      h(A.ProblemRow,{severity:'high',title:'Reused password',detail:'Also used by Figma and Notion.',menu:[{label:'Dismiss',icon:'eye-off'}]}),
+      h(A.ProblemRow,{severity:'medium',title:'Not changed in 14 months',detail:'Last changed Aug 2, 2025.',menu:[{label:'Dismiss',icon:'eye-off'}]})))));
+</script>
+</body>
+</html>

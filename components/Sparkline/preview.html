@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=88 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sparkline</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:560px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'flex',gap:24,alignItems:'center'}},h(A.Sparkline,{values:[58,61,61,66,70,74,81],min:0,max:100,tone:'success',label:'Score went from 58 to 81'}),h(A.Sparkline,{values:[72,70,64,66,55,52],min:0,max:100,tone:'warning'}),h(A.Sparkline,{values:[40,38,35,31,28],tone:'danger'})));
+</script>
+</body>
+</html>

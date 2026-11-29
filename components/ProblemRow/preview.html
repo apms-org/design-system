@@ -1,0 +1,17 @@
+<!-- @dsCard group="Vault" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ProblemRow</title></head>
+<body>
+<div id="root" style="display:flex;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:420,display:'flex',flexDirection:'column',gap:16}},
+  h(A.ProblemList,{label:'Problems'},
+    h(A.ProblemRow,{severity:'critical',title:'Found in a data breach',detail:'This password appears 20,181 times in known breaches.',menu:[{label:'Dismiss',icon:'eye-off'}]}),
+    h(A.ProblemRow,{severity:'medium',title:'Passkey available',detail:'github.com supports passkeys, which can\'t be phished or reused.',menu:[{label:'Dismiss',icon:'eye-off'}]})),
+  h(A.ProblemList,{label:'Dismissed problems'},
+    h(A.ProblemRow,{severity:'low',dismissed:true,title:'Not changed in 14 months',detail:'Shared account · until Nov 6, 2026',menu:[{label:'Restore',icon:'rotate-ccw'}]}))));
+</script>
+</body>
+</html>

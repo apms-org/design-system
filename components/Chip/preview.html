@@ -6,7 +6,7 @@
 <div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:560px"></div>
 <script>
 var A=window.APM,h=React.createElement;
-function Demo(){var s=React.useState('all');return h('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},['all','ADD','EDIT','GET','DEL'].map(function(x){return h(A.Chip,{key:x,selected:s[0]===x,onClick:function(){s[1](x);}},x==='all'?'All':x);}));}
+function Demo(){var s=React.useState('all');return h('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},[['all',18],['ADD',6],['EDIT',9],['GET',2],['DEL',1]].map(function(x){return h(A.Chip,{key:x[0],selected:s[0]===x[0],count:x[1],onClick:function(){s[1](x[0]);}},x[0]==='all'?'All':x[0]);}));}
 ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
 </script>
 </body>

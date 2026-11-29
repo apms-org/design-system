@@ -2,7 +2,7 @@
 
 The title block at the top of a page: what the page is, one line on what it does, and the page's actions.
 
-- One per page, above everything else. The title is a noun in sentence case ("Sessions", "AI access"), never a sentence.
+- One per page, above everything else. The title is a noun in sentence case ("Sessions", "MCP"), never a sentence.
 - Keep `description` to one or two sentences that say what the page controls. Name real products and real limits.
 - `actions` sit on the right: at most one `primary`. `badge` follows the title for a state such as "Beta" or "Read-only".
 - Children render under the description; use them for the matching `pm` command as a `Command`.

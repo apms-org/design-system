@@ -1,0 +1,16 @@
+<!-- @dsCard group="Vault" height=260 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DeviceRow</title></head>
+<body>
+<div id="root" style="padding:20px;max-width:620px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){return h(A.Card,{title:'Devices',flush:true},
+  h(A.DeviceRow,{name:'Maya’s Pixel',platform:'android',detail:'Asked 1m ago',pending:true,actions:h(React.Fragment,null,h(A.Button,{size:'sm'},'Deny'),h(A.Button,{size:'sm',variant:'primary'},'Approve'))}),
+  h(A.DeviceRow,{name:'MacBook Pro',platform:'darwin',detail:'Active now',current:true}),
+  h(A.DeviceRow,{name:'Work desktop',platform:'windows',detail:'Active 3d ago',actions:h(A.IconButton,{icon:'ellipsis',label:'More for Work desktop'})}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

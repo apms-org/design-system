@@ -1,0 +1,21 @@
+<!-- @dsCard group="Vault" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FixStep</title></head>
+<body>
+<div id="root" style="display:flex;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+var dismiss=[{label:'Dismiss',icon:'eye-off'}];
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:420,display:'flex',flexDirection:'column',gap:20}},
+  h(A.FixStep,{n:1,primary:true,title:'Change the password',impact:8,why:'Attackers try guessable, leaked and reused passwords first, and a new random one is none of those.',
+    actions:[h(A.Button,{key:'a',size:'sm',variant:'primary',icon:'key-round'},'Change password'),h(A.Button,{key:'b',size:'sm',icon:'external-link'},'Open change page')]},
+    h(A.ProblemList,{label:'Problems this clears'},
+      h(A.ProblemRow,{severity:'critical',title:'Easy to guess',detail:'It uses a common word and a date or year.',menu:dismiss}),
+      h(A.ProblemRow,{severity:'high',title:'Similar password',detail:['Almost the same as ',h(A.Button,{key:'l',variant:'link'},'Figma'),'.'],menu:dismiss}))),
+  h(A.FixStep,{n:2,title:'Turn on two-factor',impact:2,
+    actions:[h(A.Button,{key:'a',size:'sm',icon:'timer'},'Add 2FA'),h(A.Button,{key:'b',size:'sm',variant:'ghost'},'Open github.com')]},
+    h(A.ProblemList,null,h(A.ProblemRow,{severity:'high',title:'Two-factor available',detail:'github.com supports authenticator codes.',menu:dismiss})))));
+</script>
+</body>
+</html>

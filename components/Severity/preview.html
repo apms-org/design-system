@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Severity</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:560px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'flex',flexDirection:'column',gap:12}},h('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},h(A.Severity,{level:'critical'},'Exposed'),h(A.Severity,{level:'high'},'Reused'),h(A.Severity,{level:'medium'},'Old'),h(A.Severity,{level:'low'},'Passkey available')),h('div',{style:{display:'flex',gap:16,flexWrap:'wrap'}},h(A.Severity,{level:'critical',plain:true}),h(A.Severity,{level:'high',plain:true}),h(A.Severity,{level:'medium',plain:true}),h(A.Severity,{level:'low',plain:true}))));
+</script>
+</body>
+</html>

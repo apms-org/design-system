@@ -1,0 +1,14 @@
+<!-- @dsCard group="Display" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>EventRow</title></head>
+<body>
+<div id="root" style="display:flex;padding:16px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:520,display:'flex',flexDirection:'column',border:'1px solid var(--border)',borderRadius:12,background:'var(--surface)',overflow:'hidden'}},
+  h(A.EventRow,{severity:'high',icon:'lock',title:'4 wrong passwords before this unlock',body:'Last attempt today at 14:02 from pm.',time:'2h',source:'pm',action:h(A.Button,{size:'sm'},'This was me')}),
+  h(A.EventRow,{severity:'low',icon:'clock',title:'Unlocked at an unusual hour',body:'Unlocked at 03:12. You usually unlock between 08:00 and 23:00.',time:'Tue',source:'This app',acknowledged:true})));
+</script>
+</body>
+</html>

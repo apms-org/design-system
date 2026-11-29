@@ -1,0 +1,15 @@
+<!-- @dsCard group="Vault" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FindingRow</title></head>
+<body>
+<div id="root" style="display:flex;padding:16px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:520,display:'flex',flexDirection:'column',border:'1px solid var(--border)',borderRadius:12,background:'var(--surface)',overflow:'hidden'}},
+  h(A.FindingRow,{title:'GitHub',impact:12,onClick:function(){},issues:[{label:'Exposed',severity:'critical'},{label:'Reused',severity:'high'},{label:'Two-factor available',severity:'medium'}]}),
+  h(A.FindingRow,{title:'staging deploy key',subtitle:'work',icon:'terminal',impact:4,onClick:function(){},issues:[{label:'SSH keys',severity:'medium'}]}),
+  h(A.FindingRow,{title:'Figma',dismissed:true,onClick:function(){},issues:[{label:'Passkey available',severity:'low'}]})));
+</script>
+</body>
+</html>

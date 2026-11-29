@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QRCode</title></head>
+<body>
+<div id="root" style="display:flex;gap:20px;align-items:center;padding:20px;max-width:560px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){return h('div',{style:{display:'flex',gap:20,alignItems:'center'}},h(A.QRCode,{value:'apm-link:1:bWF5YUBleGFtcGxlLmNvbQ:K7PM-2QX9',size:184,label:'QR code to link a device'}),h(A.QRCode,{value:'apm-link:1:bWF5YUBleGFtcGxlLmNvbQ:K7PM-2QX9',size:120}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

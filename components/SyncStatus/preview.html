@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SyncStatus</title></head>
+<body>
+<div id="root" style="display:flex;flex-wrap:wrap;gap:16px 24px;padding:20px;max-width:560px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){return h(React.Fragment,null,h(A.SyncStatus,{state:'idle',detail:'2m ago'}),h(A.SyncStatus,{state:'syncing'}),h(A.SyncStatus,{state:'offline',detail:'Retrying'}),h(A.SyncStatus,{state:'error'}),h(A.SyncStatus,{state:'pending'}),h(A.SyncStatus,{state:'off'}),h(A.SyncStatus,{state:'idle',detail:'Now',onClick:function(){}}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

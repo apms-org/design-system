@@ -1,4 +1,4 @@
-<!-- @dsCard group="Inputs" height=88 -->
+<!-- @dsCard group="Inputs" height=132 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>SegmentedControl</title></head>
@@ -6,7 +6,10 @@
 <div id="root" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px"></div>
 <script>
 var A=window.APM,h=React.createElement;
-ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null,h(A.SegmentedControl,{label:'Theme',options:[{value:'light',label:'Light',icon:'sun'},{value:'dark',label:'Dark',icon:'moon'},{value:'system',label:'System',icon:'monitor'}],defaultValue:'dark'}),h(A.SegmentedControl,{label:'Length',options:['16','24','32','64'],defaultValue:'24'})));
+function tile(name){return h('span',{style:{display:'inline-flex',alignItems:'center',justifyContent:'center',width:16,height:16,borderRadius:4,background:'var(--fill-active)',color:'var(--text-secondary)',fontSize:10,lineHeight:'16px',fontWeight:600}},name[0]);}
+function app(value,label){return {value:value,label:label,media:tile(label)};}
+function Apps(){var s=React.useState('zed');return h(A.SegmentedControl,{label:'Editor',value:s[0],onChange:s[1],options:[app('vscode','VS Code'),app('cursor','Cursor'),app('zed','Zed')],more:[app('sublime','Sublime Text'),app('nova','Nova'),app('helix','Helix')]});}
+ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null,h(A.SegmentedControl,{label:'Theme',options:[{value:'light',label:'Light',icon:'sun'},{value:'dark',label:'Dark',icon:'moon'},{value:'system',label:'System',icon:'monitor'}],defaultValue:'dark'}),h(A.SegmentedControl,{label:'Length',options:['16','24','32','64'],defaultValue:'24'}),h('div',{style:{flexBasis:'100%'}}),h(Apps)));
 </script>
 </body>
 </html>

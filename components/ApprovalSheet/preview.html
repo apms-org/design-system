@@ -1,0 +1,46 @@
+<!-- @dsCard group="Overlays" height=600 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ApprovalSheet</title></head>
+<body>
+<div id="root" style="display:flex;justify-content:center;padding:32px 24px 72px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var g=React.useRef(null);
+  var s=React.useState({caption:'Touch ID to approve',tone:'neutral',fails:0,done:false});
+  var o=React.useState(false),only=o[0],setOnly=o[1];
+  var st=s[0],set=s[1];
+  var approved=function(){set(function(x){return Object.assign({},x,{caption:'Approved',tone:'ok',done:true});});};
+  var touch=function(){if(st.done||st.fails>=3)return;g.current.scan().then(function(ok){if(ok)approved();});};
+  var wrong=function(){
+    if(st.done||st.fails>=3)return;
+    var n=st.fails+1;
+    set(Object.assign({},st,{fails:n,caption:n>=3?'Too many tries. Use the buttons.':'Not recognized. Try again.',tone:'err'}));
+    g.current.fail().then(function(ok){if(ok&&n>=3){g.current.dim(true);set(function(x){return Object.assign({},x,{tone:'neutral'});});}});
+  };
+  var approve=function(){if(st.done)return;g.current.dim(false);g.current.tick().then(function(ok){if(ok)approved();});};
+  var replay=function(){g.current.reset();set({caption:'Touch ID to approve',tone:'neutral',fails:0,done:false});};
+  return h('div',{style:{display:'flex',flexDirection:'column',alignItems:'center',gap:20}},
+    h(A.ApprovalSheet,{
+      title:'Claude Code wants to add “Postmark server token”',
+      subtitle:'A new API key in Work.',
+      meta:[h(React.Fragment,null,'via ',h('code',null,'pm mcp serve')),h(React.Fragment,null,'token ',h('code',null,'claude-code')),'expires in 14:52'],
+      item:{icon:'key-round',name:'Postmark server token',type:'API key'},
+      rows:[{label:'Service',value:'postmark'},{label:'Key',value:'••••••••',secret:true},{label:'Space',value:'Work'}],
+      touch:h('button',{type:'button',className:'apm-approval-sensor',onClick:touch,'aria-label':'Touch ID sensor (click to simulate a touch)',style:{appearance:'none',border:0,padding:6,margin:-6,background:'none',lineHeight:0,borderRadius:9999,cursor:'pointer'}},h(A.TouchIdGlyph,{ref:g,size:60})),
+      caption:st.caption,captionTone:st.tone,
+      busy:st.done,
+      approveDisabled:only,approveHint:only?'Touch ID required':undefined,
+      onApprove:approve,onReject:replay
+    }),
+    h('div',{style:{display:'flex',gap:8}},
+      h(A.Button,{size:'sm',onClick:touch,'data-act':'touch'},'Touch sensor'),
+      h(A.Button,{size:'sm',onClick:wrong,'data-act':'wrong'},'Wrong finger'),
+      h(A.Button,{size:'sm',onClick:function(){setOnly(!only);},'aria-pressed':only,'data-act':'only'},only?'Any approval':'Touch ID only'),
+      h(A.Button,{size:'sm',variant:'ghost',onClick:replay,'data-act':'replay'},'Replay')));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>
+</body>
+</html>
