@@ -1,0 +1,17 @@
+<!-- Model Context Protocol mark, redrawn as strokes on the 24 grid from the official logo (modelcontextprotocol/modelcontextprotocol, docs/logo/light.svg). Same mark as Simple Icons "modelcontextprotocol" (CC0-1.0). -->
+<svg
+  class="apm-icon-mcp"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#6e6e78"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.7 11.3L11.52 2.48C12.74 1.26 14.71 1.26 15.93 2.48V2.48C17.15 3.69 17.15 5.67 15.93 6.89L9.27 13.55" />
+  <path d="M9.36 13.46L15.93 6.89C17.15 5.67 19.13 5.67 20.34 6.89L20.39 6.93C21.61 8.15 21.61 10.13 20.39 11.35L12.41 19.33C12 19.73 12 20.39 12.41 20.8L14.05 22.44" />
+  <path d="M13.73 4.68L7.2 11.21C5.98 12.43 5.98 14.4 7.2 15.62V15.62C8.42 16.84 10.39 16.84 11.61 15.62L18.14 9.09" />
+</svg>
