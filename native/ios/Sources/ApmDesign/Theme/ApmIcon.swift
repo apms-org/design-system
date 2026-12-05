@@ -23,7 +23,7 @@ public enum ApmIcon {
         "folder": "folder", "gauge": "gauge.with.dots.needle.33percent", "git-branch": "arrow.triangle.branch",
         "git-commit-horizontal": "circle.and.line.horizontal", "globe-lock": "network.badge.shield.half.filled", "globe": "globe",
         "hard-drive": "externaldrive", "hash": "number", "heart-pulse": "heart.text.square", "history": "clock.arrow.circlepath",
-        "house": "house", "id-card": "person.text.rectangle", "image": "photo", "info": "info.circle", "key-round": "key",
+        "house": "house", "id-card": "person.text.rectangle", "image": "photo", "images": "photo.on.rectangle", "info": "info.circle", "key-round": "key",
         "key-square": "key", "key": "key.horizontal", "keyboard": "keyboard", "landmark": "building.columns",
         "laptop": "laptopcomputer", "layers": "square.stack.3d.up", "layout-grid": "square.grid.2x2", "life-buoy": "lifepreserver",
         "link-2": "link", "list-filter": "line.3.horizontal.decrease.circle", "list": "list.bullet", "lock-keyhole": "lock",
@@ -32,7 +32,7 @@ public enum ApmIcon {
         "mcp": "point.3.connected.trianglepath.dotted", "minus": "minus", "monitor": "desktopcomputer", "moon": "moon",
         "mouse-pointer-click": "cursorarrow.click", "music": "music.note", "network": "network", "package": "shippingbox",
         "palette": "paintpalette", "panel-left": "sidebar.left", "pencil": "pencil", "phone": "phone", "pill": "pills",
-        "plane": "airplane", "plug": "powerplug", "plus": "plus", "power": "power", "puzzle": "puzzlepiece", "qr-code": "qrcode",
+        "plane": "airplane", "play": "play.fill", "plug": "powerplug", "plus": "plus", "power": "power", "puzzle": "puzzlepiece", "qr-code": "qrcode",
         "radar": "dot.radiowaves.left.and.right", "refresh-ccw": "arrow.counterclockwise", "refresh-cw": "arrow.clockwise",
         "rotate-ccw": "arrow.uturn.backward", "rotate-cw": "arrow.uturn.forward", "save": "square.and.arrow.down",
         "scale": "scalemass", "scroll-text": "scroll", "search": "magnifyingglass", "send": "paperplane", "server": "server.rack",
@@ -44,7 +44,7 @@ public enum ApmIcon {
         "triangle-alert": "exclamationmark.triangle", "undo-2": "arrow.uturn.backward", "unlink": "scissors",
         "upload": "arrow.up.to.line", "user-round": "person.crop.circle", "user": "person", "users": "person.2",
         "video": "video", "webhook": "point.3.filled.connected.trianglepath.dotted", "wifi": "wifi", "workflow": "flowchart",
-        "x": "xmark", "zap": "bolt", "brand-apple": "apple.logo",
+        "x": "xmark", "zap": "bolt", "zoom-in": "plus.magnifyingglass", "zoom-out": "minus.magnifyingglass", "brand-apple": "apple.logo",
     ]
 
     /// Brand marks drawn from the design system's own paths (Resources).

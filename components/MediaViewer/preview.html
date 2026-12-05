@@ -1,0 +1,14 @@
+<!-- @dsCard group="Media" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>MediaViewer</title></head>
+<body>
+<div id="root" style="position:relative;height:400px;overflow:hidden;transform:translateZ(0)"></div>
+<script>
+var A=window.APM,h=React.createElement,S1='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 3%22><defs><linearGradient id=%22g%22 x2=%220%22 y2=%221%22><stop offset=%220%22 stop-color=%22%2387b8e8%22/><stop offset=%221%22 stop-color=%22%23f3d9b1%22/></linearGradient></defs><rect width=%224%22 height=%223%22 fill=%22url(%23g)%22/><path d=%22M0 2.2 1.3 1.3 2.2 2 3 1.5 4 2.3V3H0z%22 fill=%22%233d5a4a%22/></svg>';
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.MediaViewer,{layer:'contained',src:S1,kind:'image',name:'Passport scan.jpg',meta:'2.4 MB',position:'3 of 12',onClose:function(){},onPrev:function(){},onNext:function(){},
+  actions:h(A.IconButton,{icon:'download',label:'Export',size:'md'}),
+  info:h(A.KeyValueList,null,h(A.KeyValue,{label:'Added'},'Mar 4, 2026'),h(A.KeyValue,{label:'Size'},'2.4 MB'),h(A.KeyValue,{label:'Stored'},'APM Cloud'))}));
+</script>
+</body>
+</html>
