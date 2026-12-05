@@ -1,0 +1,18 @@
+<!-- @dsCard group="Layout" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PaneBar</title></head>
+<body>
+<div id="root" style="padding:20px;max-width:640px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{border:'1px solid var(--border)',borderRadius:'var(--radius-lg)',background:'var(--bg)'}},
+  h(A.PaneBar,null,
+    h(A.Breadcrumbs,{items:[{icon:'globe',label:'Logins',onClick:function(){}}],current:'GitHub'}),
+    h('div',{style:{display:'flex',alignItems:'center',gap:2}},
+      h(A.IconButton,{icon:'star',label:'Add to favorites'}),
+      h(A.IconButton,{icon:'history',label:'Version history'}),
+      h(A.Button,{size:'sm',icon:'pencil'},'Edit')))));
+</script>
+</body>
+</html>

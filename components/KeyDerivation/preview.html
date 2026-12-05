@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>KeyDerivation</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:20px;padding:20px;max-width:420px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(A.KeyDerivation,{title:'Deriving key',detail:'Argon2id · t=5 · 256 MiB · p=4',duration:1100}),h(A.KeyDerivation,{framed:true,title:'Deriving your key',detail:'Argon2id · t=3 · 64 MiB · p=2',value:62})));
+</script>
+</body>
+</html>

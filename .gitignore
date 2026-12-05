@@ -37,3 +37,8 @@ Desktop.ini
 *~
 tmp/
 *.tmp
+
+.build/
+.swiftpm/
+native/android/build/
+native/android/.gradle/

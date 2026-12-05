@@ -1,0 +1,15 @@
+<!-- @dsCard group="Vault" height=160 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ItemHero</title></head>
+<body>
+<div id="root" style="padding:24px;max-width:620px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.ItemHero,{icon:h(A.ItemIcon,{name:'GitHub',size:'lg'}),title:'GitHub',
+  badges:h(React.Fragment,null,h(A.Badge,{icon:'globe'},'Login'),h(A.Badge,{dot:true},'Work'),h(A.Badge,{tone:'success',icon:'shield-check'},'2FA on'))},
+  h(A.Identifier,{space:'Work',type:'password',name:'GitHub',title:'Identifier used by pm. Click to copy.'}),
+  h(A.Command,{cmd:'pm get "GitHub"'})));
+</script>
+</body>
+</html>

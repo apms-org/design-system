@@ -7,4 +7,4 @@ How serious a finding or an event is, as an icon and a word. Watchtower and Acti
 - Leave out `children` to show the level's own name, for example next to an activity event.
 - `plain` drops the pill and keeps the colored icon and word, for a severity column inside a list such as `ProblemRow`. Medium and high share `warning` there and differ by icon and word.
 
-Props: `level` (`critical`, `high`, `medium`, `low`), `icon`, `size` (`sm`, `md`), `plain`.
+Props: `level` (`critical`, `high`, `medium`, `low`), `icon`, `size` (`sm`, `md`), `plain`, `children` (the kind of problem; leave it out to show the level's name).

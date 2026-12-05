@@ -1,0 +1,18 @@
+<!-- @dsCard group="Inputs" height=360 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ShortcutRow</title></head>
+<body>
+<div id="root" style="display:flex;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div",{style:{width:460}},
+  h(A.ShortcutRow,{label:'Lock vault',keys:['\u2303','L'],editable:true,changed:true,onReset:function(){}}),
+  h(A.ShortcutRow,{label:'New item',keys:['⌘','J'],editable:true,changed:true,onReset:function(){}}),
+  h(A.ShortcutRow,{label:'Show a category',detail:'All, Logins, Authenticator, Tokens, API keys, SSH, Notes, Cloud, Banking',keys:['⌘','1'],to:['9'],editable:true}),
+  h(A.ShortcutRow,{label:'Copy username',editable:true,recording:true,preview:['⇧','⌘']}),
+  h(A.ShortcutRow,{label:'Edit',keys:['⌘','E'],editable:true,recording:true,message:'⌘L is used by Lock vault.',tone:'warning',actions:h(React.Fragment,null,h(A.Button,{size:'sm',variant:'ghost'},'Cancel'),h(A.Button,{size:'sm'},'Replace'))}),
+  h(A.ShortcutRow,{label:'Add to the selection',keys:['⌘'],after:'click'})));
+</script>
+</body>
+</html>

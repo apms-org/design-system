@@ -176,7 +176,7 @@ export function PageHeader_View() {
   return (
     <Stack width={720}>
       <PageHeader size="lg" title="Watchtower" description="Checks run locally against your decrypted vault. Nothing is sent anywhere." actions={<Button size="sm" icon="eraser">Clean up</Button>}>
-        <Command cmd="pm health" /><Command cmd="pm trust" />
+        <Command cmd="pm watchtower" /><Command cmd="pm watchtower trust" />
       </PageHeader>
     </Stack>
   );

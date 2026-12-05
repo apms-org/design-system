@@ -1,0 +1,14 @@
+<!-- @dsCard group="Overlays" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QuickLook</title></head>
+<body>
+<div id="root" style="position:relative;height:400px;overflow:hidden;transform:translateZ(0)"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.QuickLook,{icon:'globe',title:'GitHub',subtitle:'Login · Work',onClose:function(){},
+  footer:h(React.Fragment,null,h('span',null,'Space or Esc to close'),h(A.Button,{size:'sm',variant:'ghost'},'Open item'))},
+  h(A.KeyValueList,null,h(A.KeyValue,{label:'Username'},'maya@example.com'),h(A.KeyValue,{label:'Password'},'••••••••••'),h(A.KeyValue,{label:'Website'},'github.com'))));
+</script>
+</body>
+</html>

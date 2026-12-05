@@ -105,6 +105,7 @@ export async function buildOnce(dev, quiet) {
   fs.mkdirSync(dist, { recursive: true });
   if (keep) fs.writeFileSync(pdf, keep);
   const started = Date.now();
+  if (!dev) await import("./native-tokens.mjs");
   const { build } = await loadRolldown();
   await build({ ...inputOptions(), output: outputOptions(dev) });
   copyStatic(dev);

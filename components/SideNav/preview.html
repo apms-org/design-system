@@ -1,0 +1,20 @@
+<!-- @dsCard group="Navigation" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SideNav</title></head>
+<body>
+<div id="root" style="padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var c=React.useState('security'),q=React.useState('');
+  var groups=[{label:'Vault',items:[['general','General','settings'],['security','Security','shield'],['recovery','Recovery','life-buoy']]},{label:'App',items:[['appearance','Appearance','palette'],['alerts','Alerts','bell']]},{items:[['about','About','info']]}];
+  var match=function(x){return !q[0]||x[1].toLowerCase().indexOf(q[0].toLowerCase())>=0;};
+  return h('div',{style:{width:232,height:380,border:'1px solid var(--border)',borderRadius:'var(--radius-lg)',overflow:'hidden'}},
+    h(A.SideNav,{title:'Settings',search:h(A.SearchField,{size:'sm',placeholder:'Find a setting',value:q[0],onChange:q[1],shortcut:null}),empty:!groups.some(function(g){return g.items.some(match);})&&'No settings match “'+q[0]+'”'},
+      groups.map(function(g,i){var items=g.items.filter(match);return items.length?h(A.SideNavGroup,{key:i,label:g.label},items.map(function(x){return h(A.NavItem,{key:x[0],icon:x[2],label:x[1],active:c[0]===x[0],onClick:function(){c[1](x[0]);}});})):null;})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TouchIdButton</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:360px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(A.TouchIdButton,null,'Unlock with Touch ID'),h(A.TouchIdButton,{scanning:true},'Touch the sensor')));
+</script>
+</body>
+</html>

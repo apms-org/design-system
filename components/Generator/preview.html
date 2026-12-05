@@ -1,0 +1,21 @@
+<!-- @dsCard group="Vault" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Generator</title></head>
+<body>
+<div id="root" style="display:flex;gap:24px;align-items:flex-start;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+var SAMPLE={random:'Wq7!mZp2#Lr9xV40kT3e',passphrase:'Maple-Orbit-Velvet-Acorn7-Harbor',pin:'480215'};
+var BITS={random:{score:4,bits:129,detail:'outlasts the universe offline'},passphrase:{score:4,bits:68,detail:'cracked in 3 centuries offline'},pin:{score:0,bits:20,detail:'cracked instantly offline'}};
+function Demo(p){
+  var s=React.useState({mode:p.mode,length:20,upper:true,lower:true,digits:true,symbols:true,avoidAmbiguous:false,words:5,separator:'-',capitalize:true,number:true,pinLength:6});
+  var o=s[0];
+  return h('div',{style:{width:p.width}},h(A.Generator,{value:SAMPLE[o.mode],options:o,onChange:function(x){s[1](Object.assign({},o,x));},onRegenerate:function(){},onCopy:function(){},strength:BITS[o.mode],onUse:function(){},useLabel:p.use,compact:p.compact}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h(Demo,{mode:'random',width:400,use:'Copy and keep'}),
+  h(Demo,{mode:'passphrase',width:312,use:'Use password',compact:true})));
+</script>
+</body>
+</html>

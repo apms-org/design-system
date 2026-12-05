@@ -67,6 +67,19 @@ Real copy from the product:
 | Sync, waiting | Approve on another device · Waiting for approval · Other ways: Use a link code, Email me a code |
 | Sync, password changed | Your master password was changed on another device. Enter the new one to keep syncing. |
 
+Copy is written for macOS. On a phone the app swaps the Mac words for the phone's own, through `U.os()` in `GUI/renderer/src/lib/util.js`. Pass every string that names Touch ID, the Keychain or the Mac through it.
+
+| macOS | iPhone | Android |
+| --- | --- | --- |
+| Unlock with Touch ID | Unlock with Face ID | Unlock with biometrics |
+| Turn off Touch ID? | Turn off Face ID? | Turn off biometric unlock? |
+| Touch ID did not recognise that fingerprint. | Face ID did not recognise you. | Biometrics did not recognise you. |
+| Your master password is kept in the macOS Keychain and released only after a fingerprint check. | Your master password is kept in the iPhone Keychain and released only after a Face ID check. | Your master password is kept in the Android Keystore and released only after a biometric check. |
+| APM also locks when your Mac sleeps or the screen locks. | APM also locks when the iPhone locks. | APM also locks when the screen turns off. |
+| Everything stays on this Mac. | Everything stays on this iPhone. | Everything stays on this phone. |
+
+A phone has no terminal, so lines about pm change too: "pm uses the same entry." is dropped, and "pm and the app both ask" becomes "APM asks".
+
 ## Color
 
 - Build every surface from the neutral ladder: `bg` for the detail pane and lock screen, `bg-subtle` for the sidebar, `surface` for anything raised (field groups, popovers, toasts, the search field). Set `fill` on tags, Kbd keys and monogram tiles, `fill-hover` on hover, and `fill-active` on the selected row.
@@ -79,6 +92,38 @@ Real copy from the product:
 - `mark-tile` and `mark-ink` render the app icon. The tile stays dark in both themes, like the icon in the Dock.
 - `logo-plate` is the ground behind a website logo in an item tile: white in light, a tile grey in dark. `logo-ink-filter` inverts transparent logos whose ink is mostly dark (Vercel, GitHub) in the dark theme so they stay visible. Colored logos are left as they are, and opaque square icons fill the tile edge to edge.
 - Input and button borders (`border-strong`) sit near 1.5:1 against `bg` by design. Every input carries a label or placeholder, and the focus state switches the border to `accent` with a 3px halo, which clears 3:1 on every ground.
+
+### Themes
+
+`themes.js` holds the themes. Settings, Appearance offers System, Light and Dark as the mode, then the other themes. Light and Dark are `native`: they use `tokens.css` as it is, and System picks one of them from the system setting. Every other theme is eight colors. `tokensFor()` derives the rest of the color tokens from them: hover and pressed fills, stronger borders, tertiary and disabled text, `primary` (the text color), the soft fills, and status colors for that ground. Secondary and tertiary text, `accent` and the status colors are moved toward black or white until they hold 4.5:1. The base, light or dark, follows how light the background is.
+
+| Theme | Base | Look |
+| --- | --- | --- |
+| Dark | dark | APM default. Near-black, ink-first. |
+| Light | light | APM default. White paper, ink type. |
+| Midnight | dark | True black with a systemGray ramp. |
+| Graphite | dark | Cool slate grays, quiet violet accent. |
+| Nord | dark | Arctic polar night, frosted blue. |
+| Catppuccin | dark | Mocha pastels on a soft base. |
+| Tokyo Night | dark | Storm-blue depths, neon glow. |
+| Rosé Pine | dark | Rose, gold and pine on deep violet. |
+| Dracula | dark | Bold gothic contrast. |
+| Gruvbox | dark | Warm retro ink on aged paper. |
+| Paper | light | Crisp cool light, like a code review. |
+| Cream | light | Warm stationery light. |
+
+New theme (or Make your own) opens the theme editor: a name, Start from (Current colors or any theme above; a new theme starts from Graphite), and the eight inputs below, each a color picker and a hex field. A live preview shows the sidebar, list rows, buttons and badges. Four contrast checks read Pass, Auto-fixed or Low: text on background (7:1), secondary text on fill (4.5:1), accent on surface (4.5:1) and border on background (1.15:1). Saving applies the theme. Your own themes can be edited, duplicated, copied as JSON and deleted.
+
+| Input | Key | Where it shows | Sets |
+| --- | --- | --- | --- |
+| Background | `bg` | Window and detail pane | `bg`, `on-primary` |
+| Sidebar | `s2` | Sidebar and list ground | `bg-subtle` |
+| Surface | `s3` | Cards, menus, dialogs | `surface` |
+| Fill | `s4` | Hover, tags, tiles | `fill`, `fill-hover`, `fill-active` |
+| Border | `b1` | Hairlines and dividers | `border`, `border-strong`, `border-hover` |
+| Text | `t1` | Titles and body | `text`, `primary`, `primary-hover` |
+| Secondary text | `t2` | Labels and metadata | `text-secondary`, `text-tertiary`, `text-disabled` |
+| Accent | `accent` | Focus, links, selection | `accent`, `accent-hover`, `accent-soft`, `on-accent` |
 
 ## Typography
 
@@ -94,7 +139,8 @@ Real copy from the product:
 - The window is three panes: sidebar `sidebar` (248px, `bg-subtle`), list `list-pane` (340px, `bg`), detail (fluid, `bg`). The top `titlebar` (48px) of each pane is a drag region; macOS traffic lights sit at 16px, 17px.
 - Spacing is a 4px grid. `space-2` between related controls, `space-3` between a tile and its text, `space-6` inside cards, `space-8` between detail sections, `space-12` detail side padding.
 - Sidebar rows are `control-sm` tall with `radius-sm`. List rows are `row` tall with `radius-md`, inset `space-2` from the pane edge. Field rows are at least 48px with a 136px label column.
-- Group list items by recency under sticky headers ("Today", "This week", "Earlier") with the count on the right.
+- Group list items by recency under sticky headers ("Today", "This week", "This month", "Earlier") with the count on the right.
+- Density is a setting in Settings, Appearance: Comfortable (the default) or Compact, which fits about 30% more rows in the item list. Compact sets `--row` to 44px (`html[data-density="compact"]{--row:44px}`, the first line of `GUI/renderer/css/shell.css`) and tightens the list and detail around it: 26px tiles, sidebar rows and group headers, 13.5px row titles, and field rows from 40px.
 - The detail column caps at 720px so long values stay readable on wide windows.
 - Settings is two panes: a 232px `bg-subtle` nav with a search field and uppercase group labels, and a 720px column with 52px above it. Each page is a `PageHeader` followed by `Card`s 16px apart.
 - Top-level views that are not the vault (History, Authenticator) scroll as one page: a `PageHeader` with `size="lg"`, 28px below it, in a 900px column (1040px for Authenticator). Watchtower uses the default `PageHeader` (`title-1`) with its score line 16px below, so the first problem sits above y 300 in a 1280×860 window.
@@ -115,6 +161,7 @@ Motion confirms that something happened. It never decorates.
 | `--ease-out` | cubic-bezier(.16, 1, .3, 1) | Entrances, reveals, the segmented thumb |
 | `--ease-in-out` | cubic-bezier(.65, 0, .35, 1) | The shake, the key-derivation bar |
 | `--ease-spring` | cubic-bezier(.34, 1.4, .64, 1) | Switch thumb, the "Copied" pill |
+| `--ease-soft` | cubic-bezier(.2, .8, .2, 1) | Small movements inside a control: the `ChoiceTile` arrow nudging on hover, a `Meter` filling, a page fading up 4px as it opens |
 | `--dur-fast` | 120ms | Hover and press color changes |
 | `--dur-base` | 200ms | Focus halos, small state changes |
 | `--dur-slow` | 360ms | Entrances, reveals, toasts |
@@ -135,7 +182,7 @@ Motion confirms that something happened. It never decorates.
 
 - Icons are Lucide, the icon set shadcn/ui uses, drawn at 16px with a 1.75 stroke (14px in badges and captions, 20px on the lock field). Render them with the `Icon` component by name; the Icons asset group holds the SVG sources.
 - Icons inherit `currentColor`. Resting icons are `text-tertiary`, active ones `text`, status icons take their status color.
-- Every item type has one icon: Logins `globe`, Authenticator `timer`, API keys `key-round`, SSH keys `terminal`, Cloud credentials `cloud`, Cards `credit-card`, Banking `landmark`, Identities `id-card`, Wi-Fi `wifi`, Secure notes `sticky-note`.
+- Every item type has one icon, its `icon` in `GUI/renderer/src/lib/types.js`. The table after this list names all 25.
 - Logins show the site's own logo on a `logo-plate` tile (`ItemIcon` with `src`), and a monogram tile (the first letter) until the logo arrives, when the site has none, or when website icons are off. Other types show their type icon in the tile. The app, the extension popup, the menu on the page and the passkey sheets all use the same tile.
 - APM fetches a logo only from the site itself and caches it on this computer. Never load one from a third-party favicon service: a stranger would learn which accounts you have. The logo belongs to the first website of a login that APM can fetch, so `localhost`, IP addresses and `.local` names keep the monogram.
 - "Show website icons" in Settings, Appearance turns logos off for the app and the extension alike, and "Clear icon cache" deletes the cache. Every surface must still read well with monograms only.
@@ -144,13 +191,22 @@ Motion confirms that something happened. It never decorates.
 - The brand mark is the bird from the app icon. Use `Mark` with `tile` for the app icon (lock screen, space switcher) and bare `Mark` in running text. Never recolor the tile or rotate the bird.
 - The macOS app icon has one source: `GUI/build/AppIcon.icon`, an Icon Composer document. It is the bird (`Assets/bird.svg`, the same paths as `brand/square`) as a white glass layer over the `mark-tile` fill. Edit it in Icon Composer and check all four styles, Default, Dark, Clear and Tinted, before you ship. Packaging compiles it into `Assets.car`, so macOS 26 and later draw the glass, the Dock shadow and the styles themselves. `GUI/build/icon.icns` is the fallback for older macOS; rebuild it whenever the bird changes. Never set a Dock image in a packaged build, because a bitmap replaces the system treatment. `npm run icon:dev` in `GUI/` renders the Default style for development runs.
 
+Item type icons, by the groups of the New item dialog:
+
+| Group | Types and icons |
+| --- | --- |
+| Identity & personal | Logins `globe`, Authenticator `timer`, Secure notes `sticky-note`, Wi-Fi `wifi`, Identities `id-card`, Medical `heart-pulse`, Travel `plane`, Contacts `contact`, Recovery codes `life-buoy` |
+| Developer & infrastructure | API keys `key-round`, Tokens `ticket`, SSH keys `key-square`, SSH hosts `server`, Cloud credentials `cloud`, Kubernetes `ship-wheel`, Docker registries `container`, CI/CD secrets `workflow`, Certificates `file-key` |
+| Finance & legal | Banking `credit-card`, Licenses `award`, Legal `scale` |
+| Media & files | Documents `file-lock-2`, Photos `image`, Audio `music`, Video `video` |
+
 ## Components
 
 Mount the real components from the bundle (`window.APM`). Each card in the index has props, states and a live preview.
 
 - `PasswordInput` is the lock field: lock icon, reveal toggle, and an arrow that turns `primary` once a password is typed. It detects Caps Lock and shakes on error.
 - `ItemRow` plus `ItemIcon` build the list. `SecretField` rows inside one `FieldGroup` build the detail. Put a `StrengthMeter` under every password and a `TotpCode` in every one-time code row.
-- Every copy shows a `Toast`. Secrets get a 30 second clipboard countdown; plain values get a short confirmation.
+- Every copy shows a `Toast`. Secrets get a 30 second clipboard countdown; plain values get a short confirmation. `SecretField`, `KeyValue`, `CodeBlock` and `Command` copy through `APM.copyText(text)`; use it for any other copy too. It writes the text to the clipboard and returns a promise that always resolves, even when the clipboard refuses, so it can't tell you the copy worked. It doesn't show a toast or clear the clipboard later.
 - `NavItem` builds the sidebar; show counts in `text-tertiary`. Watchtower's `Badge` counts the items it wants fixed, the same number as its Fix these first tab, `danger` when one is critical and `warning` otherwise. Activity to review is a `dot` beside it, never added into the number.
 - Keyboard first: ⌘K focuses search, ⌘L locks, arrow keys move the selection, Esc clears search. Show shortcuts with `Kbd`.
 - A login can hold several websites: the main one in `website`, the others in `urls`. List them together under "Websites", one per row in `mono`, with Add at the end. APM fills the login on any of them.
@@ -159,8 +215,8 @@ Mount the real components from the bundle (`window.APM`). Each card in the index
 - An import never overwrites silently. Items whose values clash stay on Skip until you choose, a merge only fills gaps, and the result offers "Undo import".
 - Settings pages are a `PageHeader` and a stack of `Card`s. Settings that change something go in `SettingRow`s inside a `flush` card; live state on the right is a `Status` ("Up to date", "Newer than APM"). Read-only facts go in a `KeyValueList` of `KeyValue` rows.
 - Every view and card can show the `pm` command that does the same thing, as a `Command`. "Show pm commands" in Settings, Appearance hides them all.
-- `ChoiceTile` with `variant="list"` picks from a short stack (encryption profile, sync provider, space). With `arrow` it leads to the next screen (Welcome).
-- `Stepper` with `layout="spread"` runs flows that own the window: recovering a vault, restoring from cloud. `StepList` numbers instructions you follow once, and a `CodeBlock` holds config to paste.
+- `ChoiceTile` with `variant="list"` picks from a short stack (encryption profile, the space to move an item to). With `arrow` it leads to the next screen (Welcome, and the other ways to join APM Sync).
+- `Stepper` with `layout="spread"` runs a flow that owns the window, such as recovering a vault. `StepList` numbers instructions you follow once, and a `CodeBlock` holds config to paste.
 - Errors for a whole form or dialog are a `Hint` with `tone="danger"`. Filters over a log are `Chip`s. Watchtower's score is a number on the `display` scale with "of 100" and its grade, then pm's trend ("+6 since Oct 1") with a `Sparkline` of recent days. Show the trend only when pm sends one; never work it out in the app. Inline text actions ("Add some", "Choose another file") are `Button` with `variant="link"`.
 - AI assistants connect without a token. Settings, MCP is four cards, plus a fifth, "Settings", between Assistants and Requests: "Connect an assistant" (a `SegmentedControl` of the most used assistants, each with its logo and name, and the rest under More, then a `StepList` with the one command in a `CodeBlock`, or an "Add to <name>" button for one-click installs, the restart step, and "The first time <name> starts APM, you'll be asked to allow it."), "Assistants" (`SettingRow`s with last use, use count and the tool groups it may call, Edit permissions and Revoke), "Requests" (pending first with Reject and Approve, `danger` for a delete, then recent ones with a status `Badge`, how they were decided, and the receipt or error), and "Legacy tokens" only while old tokens exist. The sidebar shows how many requests are waiting.
 - The MCP "Settings" card is `SettingRow`s: Pause MCP (`Switch`), Approve with (`SegmentedControl`: "Touch ID or click", "Touch ID only", the second disabled without Touch ID), Requests expire after (`Select`), New assistants ("Ask me", "Don't allow"), Ask before reading secrets (`Switch`) and Default permissions (a summary of tool groups and Edit). While paused, a `warning` `Callout` with Resume heads the page. Each assistant row has a Changes menu (Ask every time, Allow for 1 hour, Always allow) and a `warning` `Badge` while changes skip the prompt; Always allow asks first in a `danger` confirm. Loosening a setting needs the vault unlocked; show the backend's refusal as it is.
@@ -168,9 +224,9 @@ Mount the real components from the bundle (`window.APM`). Each card in the index
 - When the vault is read-only, say why and until when in the sidebar foot: a `warning-soft` note ("Read-only until 3:45 PM"), or, for a vault written by a newer pm, "Read-only. This vault was updated by a newer pm. Update APM to edit it." Edit controls stay visible but disabled.
 - The pm command row in Settings, Developer checks the `pm` your terminal runs each time it opens: "Install pm" when there is none, "Update pm" when it is older than the app, a copyable `brew upgrade pm` when Homebrew owns it, and a `Status` ("Up to date", "Newer than APM") otherwise.
 - Watchtower shows what pm found, it never decides on its own. The page is a title row (Rescan, Clean up), one score line, then the tabs Fix these first, Setup, Activity and Trust. On Fix these first, one row of filter `Chip`s with counts ("All 18", "Weak 4") uses pm's category names, and each `FindingRow` has one `Severity` chip per kind in those same words, sorted by the points fixing it brings back. A row opens a `Drawer` with the item's logo, "5 problems, 3 fixes" and "Fixing all of them: +11", then one `FixStep` per fix: the item's problems grouped by the fix that clears them, biggest gain first. Each step lists its problems as `ProblemRow`s and carries its own buttons, so the main action sits with the step it fixes: step 1's first button is the view's one `primary`, and the drawer has no foot. Dismiss and Restore live in each problem's ⋯ menu; Dismiss asks for a reason and how long, and dismissed problems wait under a quiet "Dismissed (n)" at the end. Setup checks are `SettingRow`s with a fix button, Activity is a list of `EventRow`s with "This was me", and Trust levels take the severity tones.
-- After wrong master passwords the field waits instead of locking you out: no wait for the first 3, then 30s, 1m, 5m, 15m and 1h. The field is `disabled` and a `warning` line counts down; from the 3rd failure a quiet line says waits get longer and links to recovery. Never threaten data loss.
+- After wrong master passwords the field waits: no wait for the first 3, then 30s, 1m, 5m, 15m and 1h. The field is `disabled` and a `warning` line counts down; from the 3rd failure a quiet line says waits get longer and links to recovery. By default that is all: waits never turn into a lockout. Settings, Security has an opt-in "Require recovery after wrong passwords" (Off, After 5, After 10, After 20), which counts wrong passwords in a row from pm and the app alike. It can only be turned on once the vault has a recovery key or trustee shares, and it asks first in a `warning` confirm. Once it trips, the lock screen swaps the field for a `warning` `Callout`, "Recovery needed", with Recover vault as its `primary` button, and the Touch ID button is disabled. Never threaten data loss.
 - APM Sync is optional and off by default. Signed out, it exists only as Settings, Account and sync: a `PageHeader` and one card of three facts (end-to-end encrypted, the master password stays on the device, optional) with Sign in and Create account. No banners, badges or prompts anywhere else. Signed in, the page is Account (email, Sign out), Sync (a `Switch`, then a `SyncStatus` row with the last sync and Sync now, or Enter password after a password change), Devices (`DeviceRow`s, pending first with Review, others with Revoke in a ⋯ menu, Link a device in the head) and a danger card to delete the account. The sidebar foot shows a small `Avatar` and a `SyncStatus` line only while signed in. The Account row leads with the account's `Avatar` (photo, or initials from the name or email) and offers Edit profile: a display name and a photo, cropped and shrunk to 256×256 JPEG of 200 KB or less on the device before it's sent. While syncing, the status row shows a `SyncProgress` ("Receiving 120 of 480") and Sync now stays disabled with its label; never a spinner in an empty button. Device rows show the platform's own mark (Apple, Windows, Android, Tux) in one color.
-- A device joins an account with 4 matching words (`ApprovalWords`), a link code, or an email code. The waiting device shows its words large, a pulsing "Waiting for approval", and the other two ways as `ChoiceTile`s. The approving device shows a small dialog like extension pairing: the device's icon, "<name> (<platform>) wants to sync with your account", the words, Deny and Approve. It opens by itself over any view, never only in Settings. When several devices wait, they queue oldest first and the foot says "1 of 2 requests". Closing it is not a denial: the sidebar foot shows a `side-alert` line ("1 sign-in request waiting for approval", like AI requests) that opens it again, and it comes back on the next unlock. Every signed-in device also posts a system notification, "New sign-in request", with the device's name and platform only. Never put the words or anything from the vault in it. Post it once per device, and add "Unlock APM to review it." while locked. Clicking it brings APM forward, unlocks, then opens the dialog. Link a device shows a `QRCode` of the payload, the plain code with Copy, and the 10 minute expiry in the foot.
+- A device joins an account with 4 matching words (`ApprovalWords`), a link code, or an email code. The waiting device shows its words large, a pulsing "Waiting for approval", and the other two ways as `ChoiceTile`s. The approving device shows a small dialog like extension pairing: the device's icon, "<name> (<platform>) wants to sync with your account", the words, Deny and Approve. It opens by itself over any view, never only in Settings. When several devices wait, they queue oldest first and the foot says "1 of 2 requests". Closing it is not a denial: the sidebar foot shows a line, "1 sign-in request waiting for approval", that opens it again. It is the same `accent-soft` line as waiting AI requests, drawn by the app's own `.side-alert` class in `GUI/renderer/css/shell.css`, not a component. The dialog also comes back on the next unlock. Every signed-in device also posts a system notification, "New sign-in request", with the device's name and platform only. Never put the words or anything from the vault in it. Post it once per device, and add "Unlock APM to review it." while locked. Clicking it brings APM forward, unlocks, then opens the dialog. Link a device shows a `QRCode` of the payload, the plain code with Copy, and the 10 minute expiry in the foot.
 - Connecting the browser extension asks in the app first: a small dialog with the app icon, "Connect Chrome to APM?", the 6-digit pairing code split 3 and 3 in large mono, a note to check the extension shows the same code, the expiry in the foot, and Deny and Connect.
 
 ## Browser extension
@@ -196,9 +252,61 @@ APM for Chrome fills logins, one-time codes and passkeys from the vault through 
 - **Ask before filling on another site.** A login fills only on its own websites. On any other page the popup asks first ("Fill once", "Fill and remember"), and "Fill and remember" adds the site to the login.
 - **Copy is short and exact.** Titles ask a question when you decide ("Update the password for maya@example.com?") and state a fact when you cannot act ("APM is locked", "Not filling here"). Buttons name the result: Fill, Save, Update, Save passkey, Sign in, "Use this browser instead". Errors say how to fix it: "APM isn't connected. Open the APM app, or run pm extension link once."
 
+## Phones
+
+The iPhone and Android apps are being rebuilt natively, from the same tokens and rules as the desktop app.
+
+- **iPhone is SwiftUI.** Text is SF Pro through Apple's text styles, icons are SF Symbols (`ApmIcon` maps each design-system icon name to one), and system controls such as the tab bar and segmented controls keep iOS Liquid Glass.
+- **Android is Jetpack Compose.** Text is Geist at the same sizes, in sp. Icons are APM's own set, not Material icons.
+- **The native ports live in `native/ios` (a Swift package) and `native/android`.** Their token files, `ApmTokens.swift` and `ApmTokens.kt`, are generated from `tokens.json` and `themes.js` by `scripts/native-tokens.mjs` (`npm run tokens:native`; `npm run build` runs it too). Never edit them by hand: change the tokens and run the script.
+- **Text follows the phone's text-size setting.** The sizes below are at the default size. On iPhone each style is an Apple text style, so it scales with Dynamic Type.
+- **Touch targets are at least 44 pt on iPhone and 48 dp on Android** (`touch-min`), in both directions. When the drawn control is smaller, pad its hit area.
+- **Switches use APM's `primary`, not iOS green.** The track is ink in light and near-white in dark, with an `on-primary` thumb, as on desktop.
+- **One pane at a time, four tabs.** Vault, Codes, Watchtower and Settings. The Watchtower tab carries the same count as the sidebar `Badge` on desktop, capped at 99+, and `danger` when a problem is critical.
+- **Toasts sit just above the tab bar,** across the width with 12px either side.
+- **Item details follow the iPhone's Passwords app.** One grouped card holds the item's icon, name and type, then a row per field: the label on the left in `text`, the value on the right in `text-secondary`, both `body`. A value that doesn't fit on one line stacks under its label. Only revealed secrets, keys and recovery codes use SF Mono; IDs and phone numbers stay in SF Pro with even-width digits. Tap copies (a website opens). Press and hold for Copy, Reveal, Show in Large Type and Open Website. Build them from `ApmFieldRow`, `ApmLargeType` and `apmGroupedList()`.
+- **Grouped screens have no borders.** `phone.grouped` in `tokens.json` sets the page one step back from its cards: the page is `fill` in light and `bg` in dark, cards are `surface` and `fill`, and the hairlines between rows are `border` and `border-strong`.
+- **No keyboard shortcuts, tooltips or pm command hints.** There is no hover to show a tooltip and no terminal to run pm in. `Kbd` and tooltips are hidden wherever there is no hover, and Settings, Appearance drops "Show pm commands".
+
+The phone type scale is `phone.type` in `tokens.json`. Sizes are pt on iPhone and sp on Android, at the default text size; `code` and `code-large` are monospaced. `large-title`, `title-1` and `title-2` tighten slightly (letter spacing -0.02, -0.016 and -0.01).
+
+| Style | Size / line | Weight | iPhone text style | Use |
+| --- | --- | --- | --- | --- |
+| `large-title` | 34 / 41 | 700 | `largeTitle` | The screen title before it scrolls into the top bar. Once per screen. |
+| `title-1` | 28 / 34 | 700 | `title` | Item names on the detail screen, the lock screen headline. |
+| `title-2` | 22 / 28 | 700 | `title2` | Sheet titles and empty-state headlines. |
+| `title-3` | 20 / 25 | 600 | `title3` | Section titles inside a screen, such as the Watchtower score label. |
+| `headline` | 17 / 22 | 600 | `headline` | Row titles that need weight, the top bar title, button labels. |
+| `body` | 17 / 22 | 400 | `body` | Row labels, field values, running text. |
+| `body-medium` | 17 / 22 | 500 | `body` | Selected or emphasized row labels. |
+| `callout` | 16 / 21 | 400 | `callout` | Descriptions under a control, callout text. |
+| `subheadline` | 15 / 20 | 400 | `subheadline` | Row subtitles such as a login's username, values on the right of a row. |
+| `subheadline-medium` | 15 / 20 | 500 | `subheadline` | Chips, badges and segmented-control labels. |
+| `footnote` | 13 / 18 | 400 | `footnote` | Group headers and footers. |
+| `caption` | 12 / 16 | 400 | `caption` | Timestamps and counts beside a row. |
+| `caption-medium` | 12 / 16 | 500 | `caption` | Tab bar labels and small status words. |
+| `code` | 17 / 22 | 500 | `body` | Passwords, keys and other secret values. |
+| `code-large` | 28 / 34 | 500 | `title` | One-time codes on the Codes screen and in a login. |
+
+Phone sizes are `phone.size` in `tokens.json`, in pt on iPhone and dp on Android:
+
+| Size | iPhone | Android | Use |
+| --- | --- | --- | --- |
+| `touch-min` | 44 | 48 | The smallest anything tappable may be, in both directions. |
+| `control` | 44 | 48 | Buttons, text fields and the search field. |
+| `control-lg` | 50 | 50 | The one full-width primary button at the bottom of a sheet or the lock screen. |
+| `row-min` | 44 | 48 | One-line list rows. |
+| `row-two-line` | 60 | 60 | Rows with a label above a value, as in a login's fields. |
+| `item-row` | 64 | 64 | Vault list rows with a 40 pt item icon. |
+| `gutter` | 16 | 16 | Side margin of every screen and the inset of grouped lists. |
+| `group-gap` | 24 | 24 | Space between two list groups, header included. |
+| `item-icon` | 40 | 40 | Item icons in lists. |
+| `item-icon-lg` | 64 | 64 | The item icon at the top of the detail screen. |
+| `icon` | 22 | 24 | Icons in rows and top bars. On iPhone SF Symbols scale with their text style; this is the size at the default text size. |
+
 ## Accessibility
 
 - Focus is always visible: a 2px `focus` outline at 2px offset, or the `accent` border with halo on fields.
 - Text pairs hold 4.5:1 in both themes (checked for `text`, `text-secondary`, `text-tertiary`, `accent`, and every status color on its grounds and soft fill).
 - Icon-only buttons carry an `aria-label` and a tooltip title. Status never relies on color alone.
-- Hit targets in the list and detail are at least 28px tall; the lock field and buttons are 40px.
+- On desktop, hit targets in the list and detail are at least 28px tall; the lock field and buttons are 40px. Phones need more: at least 44 pt on iPhone and 48 dp on Android (`touch-min`, see Phones).

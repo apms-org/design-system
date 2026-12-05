@@ -8,4 +8,6 @@ One item in the list: tile, title, subtitle, time and flags.
 - Flags on the right: a `warning` triangle for Watchtower issues, a filled star for favorites.
 - Arrow keys move the selection; the list scrolls to keep it in view.
 
-Props: `title`, `subtitle`, `letter`, `icon`, `src`, `time`, `favorite`, `alert` (`warning`, `danger`), `mono`, `active`, `solid`, `onClick`, `href`.
+- `selected` marks a row that is part of a multiple selection: `accent-soft` behind it and a 2px `accent` bar on its left edge. Other props (`data-*`, `style`, `onContextMenu`, `onDoubleClick`) pass through to the row's button.
+
+Props: `title`, `subtitle`, `letter`, `icon`, `src`, `time`, `favorite`, `alert` (`warning`, `danger`), `mono`, `active`, `selected`, `solid`, `onClick`, `href`, `className`.

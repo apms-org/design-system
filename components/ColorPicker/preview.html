@@ -1,0 +1,20 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ColorPicker</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:24px;min-height:90px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+var colors=['var(--text-tertiary)','var(--accent)','var(--success)','var(--warning)','var(--danger)','var(--text-secondary)','var(--text)'];
+function Demo(){
+  var a=React.useState(1),b=React.useState(2);
+  return h(React.Fragment,null,
+    h(A.ColorPicker,{label:'Space color',colors:colors,value:a[0],onChange:a[1]}),
+    h('div',{style:{display:'flex',alignItems:'center',gap:10,fontSize:13,color:'var(--text)'}},
+      h(A.ColorPicker,{popover:true,label:'Space color',colors:colors,value:b[0],onChange:b[1]}),'Homelab'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

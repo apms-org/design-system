@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AuthHead</title></head>
+<body>
+<div id="root" style="position:relative;height:300px;overflow:hidden;transform:translateZ(0)"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.AuthFrame,{wide:true,grid:false},h(A.AuthHead,{icon:'folder-open',title:'Open a vault',description:'APM works on one vault.dat at a time. pm uses the same file when you point it there with APM_VAULT_PATH or --vault.'})));
+</script>
+</body>
+</html>

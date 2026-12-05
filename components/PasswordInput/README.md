@@ -10,4 +10,4 @@ The master password field on the lock screen.
 - Masked text is set in Geist Mono with wide tracking so its length reads at a glance.
 - In a static prototype, `submitHref` makes the arrow a link to the next screen.
 
-Props: `value`, `defaultValue`, `onChange`, `onSubmit`, `placeholder`, `error`, `hint`, `busy`, `disabled`, `shakeKey`, `autoFocus`, `submitHref`, `label`.
+Props: `value`, `defaultValue`, `onChange`, `onSubmit`, `placeholder`, `error`, `invalid` (the `danger` border without the error line), `hint`, `busy`, `disabled`, `shakeKey`, `autoFocus`, `submitHref`, `label`, `id` (the input's id; one is made up when you leave it out).

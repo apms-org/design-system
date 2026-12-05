@@ -8,4 +8,4 @@ One device on your APM account, in the Devices card of Settings, Account and syn
 - Other devices carry a ⋯ menu (`IconButton` with `ellipsis` inside a `Menu`) holding Revoke, which asks first. A menu keeps one label from repeating down the list.
 - Stack rows in a `flush` `Card`; the card draws the hairlines between them.
 
-Props: `name`, `platform`, `detail`, `current`, `pending`, `actions`, `className`.
+Props: `name`, `platform`, `detail`, `current`, `pending`, `actions`, `className`. `APM.platformInfo(platform)` gives the same mark and name alone, as `{icon, label}`. It looks at how the string starts, ignoring case: `mac`, `darwin` or `osx` is macOS, `win` is Windows, `linux` is Linux, `ios` or `iphone` is iPhone, `ipad` is iPad and `android` is Android. Anything else gives `monitor` and the string itself as the name.

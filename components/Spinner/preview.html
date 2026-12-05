@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=112 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Spinner</title></head>
+<body>
+<div id="root" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Row(size,text){return h('span',{style:{display:'inline-flex',alignItems:'center',gap:8,fontSize:13,color:'var(--text-secondary)'}},h(A.Spinner,{size:size}),text);}
+ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null,Row(14,'Waiting for APM'),h(A.Spinner,{size:16,label:'Checking your vault…'}),h(A.Button,{size:'sm',loading:true},'Rescan'),h(A.Spinner,{size:20,label:'Making a code',stacked:true})));
+</script>
+</body>
+</html>

@@ -1,12 +1,30 @@
-<!-- @dsCard group="Inputs" height=220 -->
+<!-- @dsCard group="Inputs" height=640 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ChoiceTile</title></head>
 <body>
-<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:640px"></div>
+<div id="root" style="display:flex;flex-direction:column;gap:20px;padding:20px;max-width:640px"></div>
 <script>
 var A=window.APM,h=React.createElement;
-function Demo(){var s=React.useState('bitwarden');return h(A.ChoiceGroup,{value:s[0],onChange:s[1],label:'Import from'},h(A.ChoiceTile,{value:'1password',tile:{name:'1Password'},title:'1Password',description:'.1pux from File > Export. 1Password leaves passkeys out.'}),h(A.ChoiceTile,{value:'bitwarden',tile:{name:'Bitwarden'},title:'Bitwarden',description:'Tools > Export vault > .json. Passkeys come along.',meta:h(A.Badge,{size:'sm',tone:'accent',icon:'fingerprint'},'Passkeys')}));}
+function Shot(p){var line=function(w){return h('i',{style:{display:'block',width:w,height:4,borderRadius:2,background:'var(--text-tertiary)',opacity:.5}});};
+  return h('span',{style:{display:'flex',aspectRatio:'16/10',boxSizing:'border-box',border:'1px solid var(--border)',borderRadius:8,overflow:'hidden',background:p.bg}},
+    h('span',{style:{display:'flex',flexDirection:'column',gap:5,width:'28%',padding:'12% 7%',boxSizing:'border-box',borderRight:'1px solid var(--border)',background:p.side}},line('70%'),line('88%'),line('62%')),
+    h('span',{style:{position:'relative',flex:1}},h('i',{style:{position:'absolute',right:'7%',bottom:'9%',width:'24%',height:'10%',borderRadius:3,background:p.accent}})));}
+function Demo(){
+  var s=React.useState('bitwarden'),t=React.useState('paper');
+  return h(React.Fragment,null,
+    h(A.ChoiceGroup,{value:s[0],onChange:s[1],label:'Import from'},
+      h(A.ChoiceTile,{value:'1password',tile:{name:'1Password'},title:'1Password',description:'.1pux from File > Export. 1Password leaves passkeys out.'}),
+      h(A.ChoiceTile,{value:'bitwarden',tile:{name:'Bitwarden'},title:'Bitwarden',description:'Tools > Export vault > .json. Passkeys come along.',meta:h(A.Badge,{size:'sm',tone:'accent',icon:'fingerprint'},'Passkeys')})),
+    h('div',{style:{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:12}},
+      h(A.ChoiceTile,{variant:'card',icon:'file-up',title:'Import',description:'1Password, Bitwarden, KeePass or a browser CSV. You review every item first.',meta:'Last import 3 days ago',footer:h(A.Command,{cmd:'pm import <file>'})}),
+      h(A.ChoiceTile,{variant:'card',icon:'file-down',title:'Export',description:'APM with every item type, or Credential Exchange with passkeys.',meta:'Never exported',footer:h(A.Command,{cmd:'pm export --format cxf'})})),
+    h(A.ChoiceGroup,{value:t[0],onChange:t[1],label:'Theme',columns:3},
+      h(A.ChoiceTile,{variant:'media',value:'paper',title:'Paper',description:'Light',media:h(Shot,{bg:'var(--surface)',side:'var(--bg-subtle)',accent:'var(--accent)'})}),
+      h(A.ChoiceTile,{variant:'media',value:'midnight',title:'Midnight',description:'Dark',media:h(Shot,{bg:'var(--fill)',side:'var(--fill-hover)',accent:'var(--accent)'})}),
+      h(A.ChoiceTile,{variant:'media',value:'mine',title:'My theme',media:h(Shot,{bg:'var(--bg-subtle)',side:'var(--fill)',accent:'var(--success)'}),
+        footer:h(A.Menu,{align:'end',width:180,trigger:h(A.IconButton,{icon:'ellipsis',label:'More for My theme',size:'xs',tip:false}),items:[{label:'Edit',icon:'pencil'},{label:'Duplicate',icon:'copy-plus'}]})})));
+}
 ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
 </script>
 </body>

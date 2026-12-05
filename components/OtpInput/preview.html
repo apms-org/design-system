@@ -1,0 +1,18 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OtpInput</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:20px;max-width:420px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var s=React.useState('481'),bad=s[0].length===6&&s[0]!=='481062';
+  return h(React.Fragment,null,
+    h(A.OtpInput,{value:s[0],onChange:s[1],invalid:bad}),
+    bad?h(A.Hint,{tone:'danger',icon:'triangle-alert'},'That code does not match. Check the email and try again.'):h(A.Hint,null,'APM sent a 6-digit code to maya@example.com. It expires in 15 minutes.'));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

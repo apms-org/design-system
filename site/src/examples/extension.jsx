@@ -1,4 +1,4 @@
-const { Mark, Icon, IconButton, Button, Tabs, ItemIcon, ItemRow, SearchField, Select, Input, EmptyState, Callout, Badge, Kbd, Spinner, TotpCode, StrengthMeter, SegmentedControl, Slider, Checkbox, PasswordInput, FieldGroup, SecretField, SettingRow, Switch, NavItem, Toast, Dialog, MenuList, Command, Progress } = window.APM;
+const { Mark, Icon, IconButton, Button, Tabs, ItemIcon, ItemRow, SearchField, Select, Input, EmptyState, Callout, Badge, Kbd, Spinner, TotpCode, StrengthMeter, SegmentedControl, Slider, Checkbox, PasswordInput, FieldGroup, SecretField, SettingRow, Switch, NavItem, Toast, Dialog, MenuList, Command, Progress, Colorized, Generator } = window.APM;
 
 const LOGO = {
   vercel: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 65'%3E%3Cpath d='M38 0 76 65H0z' fill='%23000'/%3E%3C/svg%3E",
@@ -8,10 +8,6 @@ const LOGO = {
 
 const TOTP = "JBSWY3DPEHPK3PXP";
 const LINK_CMD = "pm extension link";
-
-function Colorized({ value }) {
-  return <span className="clr">{Array.from(value).map((c, i) => <span key={i} className={/[0-9]/.test(c) ? "d" : /[^A-Za-z0-9]/.test(c) ? "s" : undefined}>{c}</span>)}</span>;
-}
 
 function Shot({ label, size, children }) {
   return (
@@ -293,7 +289,6 @@ function LockShell({ note, children }) {
       </div>
       <div className="lock-form">{children}</div>
       <p className="lock-note caption">{note}</p>
-      <div className="lock-foot mono-small">XChaCha20-Poly1305 · Argon2id</div>
     </div>
   );
 }
@@ -551,26 +546,7 @@ export function ExtPopup_Generator() {
           <PopupTabs value="gen" />
           <div className="px-body">
             <div className="stack">
-              <div className="gen">
-                <div className="gen-out">
-                  <div className="gen-value mono"><Colorized value="vT7#qL2!mZ9pXr4@Kw8e" /></div>
-                  <div className="gen-out-actions">
-                    <IconButton icon="refresh-cw" label="Generate another" size="sm" />
-                    <IconButton icon="copy" label="Copy" size="sm" />
-                  </div>
-                </div>
-                <StrengthMeter score={4} bits={131} />
-                <SegmentedControl label="Kind" defaultValue="random" options={[{ value: "random", label: "Random" }, { value: "passphrase", label: "Passphrase" }, { value: "pin", label: "PIN" }]} />
-                <div className="slider-row"><label htmlFor="ext-gen-len">Length</label><Slider id="ext-gen-len" label="Length" min={8} max={64} defaultValue={20} /><span className="mono">20</span></div>
-                <div className="gen-checks">
-                  <Checkbox defaultChecked label="A-Z" />
-                  <Checkbox defaultChecked label="a-z" />
-                  <Checkbox defaultChecked label="0-9" />
-                  <Checkbox defaultChecked label="!@#$" />
-                </div>
-                <Checkbox label="Avoid look-alikes" description="Leaves out I, l, 1, O, 0 and quote marks" />
-                <Button variant="primary" block icon="check">Fill on harbor.dev</Button>
-              </div>
+              <Generator value="vT7#qL2!mZ9pXr4@Kw8e" options={{ mode: "random", length: 20, upper: true, lower: true, digits: true, symbols: true, avoidAmbiguous: false }} strength={{ score: 4, bits: 131 }} onRegenerate={() => {}} onCopy={() => {}} onUse={() => {}} useLabel="Fill on harbor.dev" />
               <p className="hint mono-small">Made in this browser with crypto.getRandomValues. Nothing leaves it until you save a login.</p>
             </div>
           </div>
@@ -678,48 +654,9 @@ export function ExtPopup_Detail() {
   );
 }
 
-export function ExtPopup_Passkeys() {
+export function ExtPopup_LinkLogin() {
   return (
     <div className="ds-ext-duo">
-      <Shot label="Passkeys" size="380 × 580">
-        <Popup>
-          <div className="px-sub">
-            <SubHead title="Passkeys" end={<span className="sub-count">3</span>} />
-            <div className="px-body">
-              <div className="stack tight">
-                <SearchField size="sm" placeholder="Search passkeys" shortcut={null} />
-                <div className="pk-item">
-                  <div className="pk-row">
-                    <ItemIcon icon="fingerprint" />
-                    <span className="row-text"><span className="row-title">github.com · MacBook Pro</span><span className="row-sub">maya@example.com · in GitHub, Default</span></span>
-                    <span className="row-time">2m</span>
-                    <IconButton icon="ellipsis" label="Passkey actions" size="xs" />
-                  </div>
-                </div>
-                <div className="pk-item">
-                  <div className="pk-row">
-                    <ItemIcon icon="fingerprint" />
-                    <span className="row-text"><span className="row-title">harbor.dev</span><span className="row-sub">maya@example.com · in Harbor, Default</span></span>
-                    <span className="row-time">Tue</span>
-                    <IconButton icon="ellipsis" label="Passkey actions" size="xs" />
-                  </div>
-                  <Callout tone="danger" icon="trash-2" title="Remove the passkey for harbor.dev?" action={<><Button size="sm" variant="ghost">Cancel</Button><Button size="sm" variant="danger">Remove</Button></>}>
-                    harbor.dev still trusts it. Remove it in the site's security settings too.
-                  </Callout>
-                </div>
-                <div className="pk-item">
-                  <form className="pk-rename" onSubmit={(e) => e.preventDefault()}>
-                    <Input id="ext-pk-rename" size="sm" defaultValue="Work laptop" placeholder="MacBook Pro" />
-                    <Button size="sm" variant="ghost">Cancel</Button>
-                    <Button size="sm" variant="primary">Save</Button>
-                  </form>
-                </div>
-                <p className="hint mono-small">ES256 · P-256 keys that never leave the APM app</p>
-              </div>
-            </div>
-          </div>
-        </Popup>
-      </Shot>
       <Shot label="Use a saved login here" size="380 × 580">
         <Popup>
           <MainHead />
@@ -797,7 +734,7 @@ export function ExtMenu_NewPassword() {
       <div className="im">
         <MenuHead host="harbor.dev" right={<IconButton icon="x" label="Close" size="xs" />} />
         <div className="im-gen-body">
-          <div className="im-gen-title small-medium">Use a strong password</div>
+          <div className="small-medium">Use a strong password</div>
           <div className="im-gen-out">
             <span className="mono im-gen-v"><Colorized value="vT7#qL2!mZ9pXr4@Kw8e" /></span>
             <IconButton icon="refresh-cw" label="Generate another" size="xs" />
@@ -964,24 +901,17 @@ function CreateSheet() {
   return (
     <div className="pr pr-create">
       <div className="sheet" role="dialog" aria-label="Save a passkey">
-        <div className="sheet-head">
-          <Mark tile size={32} />
-          <IconButton icon="x" label="Cancel" size="sm" />
-        </div>
+        <SheetHead create />
         <div className="title-2">Save a passkey for harbor.dev</div>
-        <p className="small muted">Harbor wants to create a passkey for maya@example.com. APM keeps it in your vault, so it works in every browser you pair.</p>
-        <div className="sheet-label small">Save to</div>
-        <div className="pick is-on static">
+        <div className="pick static">
           <ItemIcon name="Harbor" src={LOGO.harbor} />
-          <span className="row-text"><span className="row-title">Harbor</span><span className="row-sub">maya@example.com · Default</span></span>
-          <Button size="sm" variant="ghost">Change</Button>
+          <span className="row-text"><span className="row-title">Harbor</span><span className="row-sub">maya@example.com</span></span>
         </div>
+        <div className="small"><Button variant="link">Choose a different login</Button></div>
         <div className="sheet-foot">
-          <Button variant="ghost" size="sm">Use this browser instead</Button>
           <span className="np-spacer" />
           <Button variant="primary" icon="fingerprint">Save passkey</Button>
         </div>
-        <div className="sheet-mono mono-small">ES256 · P-256 · kept in APM, not in Chrome</div>
       </div>
     </div>
   );
@@ -1050,7 +980,6 @@ export function ExtPrompt_PasskeyStates() {
                 <span className="np-spacer" />
                 <Button variant="primary">Sign in</Button>
               </div>
-              <div className="sheet-mono mono-small">Signed by APM with ECDSA P-256 · the key never leaves your vault</div>
             </div>
           </div>
         </Frame>
@@ -1059,11 +988,14 @@ export function ExtPrompt_PasskeyStates() {
   );
 }
 
-function SheetHead() {
+function SheetHead({ create }) {
   return (
     <div className="sheet-head">
       <Mark tile size={32} />
-      <IconButton icon="x" label="Cancel" size="sm" />
+      <span className="sheet-actions">
+        {create && <IconButton icon="globe" label="Use this browser instead" tipSide="left" size="sm" />}
+        <IconButton icon="x" label="Cancel" size="sm" />
+      </span>
     </div>
   );
 }
@@ -1075,33 +1007,31 @@ export function ExtPrompt_PasskeyChoose() {
         <Frame kind="sheet">
           <div className="pr pr-create">
             <div className="sheet" role="dialog" aria-label="Save a passkey">
-              <SheetHead />
+              <SheetHead create />
               <div className="title-2">Save a passkey for harbor.dev</div>
-              <p className="small muted">Harbor wants to create a passkey for maya@example.com. APM keeps it in your vault, so it works in every browser you pair.</p>
-              <div className="sheet-label small">Save to</div>
+              <SearchField size="sm" placeholder="Search your logins" shortcut={null} />
               <div className="sheet-list">
                 <button type="button" className="pick">
-                  <ItemIcon name="Harbor" src={LOGO.harbor} />
-                  <span className="row-text"><span className="row-title">Harbor</span><span className="row-sub">maya@example.com · Default</span></span>
+                  <span className="apm-tile apm-tile-md"><Icon name="plus" size={16} /></span>
+                  <span className="row-text"><span className="row-title">New login for harbor.dev</span><span className="row-sub">maya@example.com</span></span>
                   <span className="pick-mark" />
+                </button>
+                <button type="button" className="pick is-on">
+                  <ItemIcon name="Harbor" src={LOGO.harbor} />
+                  <span className="row-text"><span className="row-title">Harbor</span><span className="row-sub">maya@example.com</span></span>
+                  <span className="pick-mark"><Icon name="check" size={14} strokeWidth={2.25} /></span>
                 </button>
                 <button type="button" className="pick">
                   <ItemIcon name="Harbor work" src={LOGO.harbor} />
                   <span className="row-text"><span className="row-title">Harbor work</span><span className="row-sub">maya@work.dev · Work · 1 passkey</span></span>
                   <span className="pick-mark" />
                 </button>
-                <button type="button" className="pick is-on">
-                  <span className="apm-tile apm-tile-md"><Icon name="plus" size={16} /></span>
-                  <span className="row-text"><span className="row-title">New login for harbor.dev</span><span className="row-sub">Holds only this passkey</span></span>
-                  <span className="pick-mark"><Icon name="check" size={14} strokeWidth={2.25} /></span>
-                </button>
               </div>
+              <div className="small"><Button variant="link">Keep Harbor</Button></div>
               <div className="sheet-foot">
-                <Button variant="ghost" size="sm">Use this browser instead</Button>
                 <span className="np-spacer" />
-                <Button variant="primary" icon="fingerprint">Save passkey</Button>
+                <Button variant="primary" icon="fingerprint" disabled>Save passkey</Button>
               </div>
-              <div className="sheet-mono mono-small">ES256 · P-256 · kept in APM, not in Chrome</div>
             </div>
           </div>
         </Frame>
@@ -1110,22 +1040,18 @@ export function ExtPrompt_PasskeyChoose() {
         <Frame kind="sheet">
           <div className="pr pr-create">
             <div className="sheet" role="dialog" aria-label="Save a passkey">
-              <SheetHead />
+              <SheetHead create />
               <div className="title-2">Save a passkey for harbor.dev</div>
-              <p className="small muted">Harbor wants to create a passkey for maya@example.com. APM keeps it in your vault, so it works in every browser you pair.</p>
-              <div className="sheet-label small">Save to</div>
-              <div className="pick is-on static">
-                <span className="apm-tile apm-tile-md"><Icon name="plus" size={16} /></span>
-                <span className="row-text"><span className="row-title">New login for harbor.dev</span><span className="row-sub">maya@example.com · Default</span></span>
-                <Button size="sm" variant="ghost">Change</Button>
+              <div className="pick static">
+                <ItemIcon name="Harbor" src={LOGO.harbor} />
+                <span className="row-text"><span className="row-title">Harbor</span><span className="row-sub">maya@example.com · new login</span></span>
               </div>
-              <Select id="ext-pk-space" size="sm" label="Space" defaultValue="" options={SPACES} />
+              <div className="small"><Button variant="link" disabled>Add it to a login you already have</Button></div>
               <div className="sheet-foot">
-                <Button variant="ghost" size="sm" disabled>Use this browser instead</Button>
+                <Select id="ext-pk-space" icon="folder" ariaLabel="Space" className="sheet-space" defaultValue="" options={SPACES} />
                 <span className="np-spacer" />
                 <Button variant="primary" icon="check" disabled>Saved</Button>
               </div>
-              <div className="sheet-mono mono-small">ES256 · P-256 · kept in APM, not in Chrome</div>
             </div>
           </div>
         </Frame>
@@ -1241,7 +1167,7 @@ export function ExtOptions_Welcome() {
             <p className="small muted">The extension fills from your vault through the APM app, or through pm when the app is closed. Open the app, or link this browser once, and it connects by itself.</p>
           </div>
         </div>
-        <ol className="steps welcome-steps">
+        <ol className="steps">
           <li className="is-done"><span className="step-n"><Icon name="check" size={12} strokeWidth={2.5} /></span><span>Open the APM app, or run this once in a terminal so the browser can start pm without the app:</span></li>
           <li><span className="step-n">2</span><span>The extension pairs itself. Check the code, then choose <b>Connect</b> in the app or answer <b>y</b> in the terminal.</span></li>
           <li><span className="step-n">3</span><span>Pin APM to the toolbar from the puzzle icon, and unlock your vault.</span></li>
@@ -1585,14 +1511,14 @@ export const specs = {
   ExtPopup_NotRunning: { title: "APM not connected", caption: "`pair-found is-off` in `warning-soft` before pairing. Once paired, the offline state is a centered `EmptyState` that names the port, with the link command in `pair-link`.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_Errors: { title: "Linked pm failed, and a failed start", caption: "When the browser is linked but pm did not answer, the empty state quotes the browser's error and offers the link again to repair it. If the popup cannot start at all, it says so with Try again.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_NoVault: { title: "No vault and starting", caption: "`.px-center` for single messages. While the popup loads, the app icon breathes with `.boot-mark`.", stage: "subtle", pad: "28px 16px" },
-  ExtPopup_Locked: { title: "Locked", caption: "`.px-lock`: the one `display` headline, `PasswordInput`, Touch ID when it is set up, a note that says where the password goes (the APM app, or pm through native messaging), and the cipher line at the foot.", stage: "subtle", pad: "28px 16px" },
+  ExtPopup_Locked: { title: "Locked", caption: "`.px-lock`: the one `display` headline, `PasswordInput`, Touch ID when it is set up, and a note that says where the password goes (the APM app, or pm through native messaging).", stage: "subtle", pad: "28px 16px" },
   ExtPopup_Unlocking: { title: "Unlocking and cooldown", caption: "While the key is derived, the input is busy with the hint Deriving key · Argon2id and an indeterminate `Progress`. After too many attempts the error counts the wait in seconds.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_ThisSite: { title: "This site", caption: "`.match` cards: the login, copy buttons and Fill (`primary` on the first match when the page has a form), and a live code in `match-code`. A login saved for another site asks before it fills.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_SiteStates: { title: "Paused site and no website", caption: "Paused from the More menu, the site tile turns to `shield-off` and a neutral `Callout` offers Resume. A weak or reused password on this site gets a warning `Callout`. A tab without a website points to Vault.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_VaultAndCodes: { title: "Vault and Codes", caption: "Vault groups `ItemRow` by recency under sticky `vgroup-head`s with the search and type filter pinned in `vault-tools`. Codes puts this site's codes first; a `code-row` copies on click.", stage: "subtle", pad: "28px 16px" },
-  ExtPopup_Generator: { title: "Generator and the More menu", caption: "`.gen` reveals each new value out of a blur, digits in `accent` and symbols in `warning`. The More menu is a `Menu` aligned to the end of `px-head-actions`.", stage: "subtle", pad: "28px 16px" },
+  ExtPopup_Generator: { title: "Generator and the More menu", caption: "`Generator` reveals each new value out of a blur, digits in `accent` and symbols in `warning`. The More menu is a `Menu` aligned to the end of `px-head-actions`.", stage: "subtle", pad: "28px 16px" },
   ExtPopup_Detail: { title: "Item detail and new login", caption: "`fg-compact` narrows the label column to 92px. Websites lists every site of the login in `site-row`s with Add in the overline and a one-click row for the open tab. A new login takes several websites; `px-bar` holds the actions.", stage: "subtle", pad: "28px 16px" },
-  ExtPopup_Passkeys: { title: "Passkeys and linking a login", caption: "`pk-row` lists every passkey with its site, user and item; rename and remove happen in place. Linking adds the open site to an existing login.", stage: "subtle", pad: "28px 16px" },
+  ExtPopup_LinkLogin: { title: "Linking a login", caption: "Linking adds the open site to an existing login.", stage: "subtle", pad: "28px 16px" },
   ExtMenu_Login: { title: "Logins and passkeys", caption: "328px wide, 6px under the focused field. The head names the host. ↑ ↓ move `is-active`, ↵ fills it, passkeys follow under an `overline`, and Search the vault opens the popup.", span: "half", height: 420, stage: "dots" },
   ExtMenu_Code: { title: "One-time code", caption: "On a code field the matching login is already `is-active` with its live code. Enter fills it.", span: "half", height: 420 },
   ExtMenu_NewPassword: { title: "New password", caption: "On a sign-up form the menu offers one strong password. Options opens the compact generator in place.", span: "half", height: 330 },
@@ -1603,9 +1529,9 @@ export const specs = {
   ExtPrompt_Save: { title: "Save note", caption: "`.np` in a 360px frame, 12px from the top-right corner, after you sign in. The Not now menu also offers Never for the host. The password stays masked until you reveal it.", stage: "plain", pad: "24px" },
   ExtPrompt_Update: { title: "Update note", caption: "`np-diff` compares the saved and the new password by strength, never by value.", span: "half", height: 360 },
   ExtPrompt_Toast: { title: "Toasts", caption: "`pr-toast` confirms a save or a choice in the same corner, under any note, and leaves after 3.6s.", span: "half", height: 360 },
-  ExtPrompt_PasskeyCreate: { title: "Passkey sheet", caption: "`.sheet` in a 400px frame, centered over an `overlay` scrim because the page asked for it. `pick is-on` shows where the passkey goes; Change opens the list.", stage: "plain", pad: "24px" },
+  ExtPrompt_PasskeyCreate: { title: "Passkey sheet", caption: "`.sheet` in a 400px frame, centered over an `overlay` scrim because the page asked for it. One `pick static` card shows where the passkey goes, a matching login when there is one. The globe in `sheet-actions` hands the request to the browser.", stage: "plain", pad: "24px" },
   ExtPrompt_PasskeyStates: { title: "Passkey sheet, locked and sign-in", caption: "Locked, `sheet-locked` explains and waits: the sheet picks up as soon as APM unlocks, and without Touch ID the action is Unlock in the toolbar. Signing in lists passkeys as `pick` rows with a `pick-mark`; double-click signs in at once.", stage: "dots", pad: "28px 16px" },
-  ExtPrompt_PasskeyChoose: { title: "Passkey sheet, choosing and no passkey", caption: "Change opens the list in `sheet-list`: suggested logins first, then New login, which takes a Space `Select`. Saved swaps the button to a check before the toast. With no passkey the site accepts, the sheet offers only Use another device.", stage: "dots", pad: "28px 16px" },
+  ExtPrompt_PasskeyChoose: { title: "Passkey sheet, choosing and no passkey", caption: "The link swaps the card for a search and `sheet-list`: New login first, then logins for the site, and the rest of the vault only as you type. Save waits until you pick. A new login takes its Space from the `sheet-space` `Select` beside Save, and Saved swaps the button to a check before the toast. With no passkey the site accepts, the sheet offers only Use another device.", stage: "dots", pad: "28px 16px" },
   ExtOptions_Connection: { title: "Connection", caption: "`.opt`: a 232px `bg-subtle` side with `NavItem`s and a live badge, and a main column capped at 640px. The bridge diagram animates while paired and unlocked. Without the app shows whether the browser can start pm, with the link command in `opt-link`.", stage: "subtle", pad: "24px" },
   ExtOptions_Welcome: { title: "Welcome and pairing", caption: "Opened once after install. Steps turn `is-done` as APM is found, paired and unlocked.", stage: "subtle", pad: "24px" },
   ExtOptions_Autofill: { title: "Autofill", caption: "Groups of `SettingRow`s with an `opt-group-title` and an optional `opt-group-foot`.", stage: "subtle", pad: "24px" },

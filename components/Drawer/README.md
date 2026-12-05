@@ -10,4 +10,4 @@ A full-height panel attached to the right edge of the window, over a scrim, for 
 - Focus moves into the drawer when it opens, to the element marked `data-autofocus` or else the first button in the body, and returns to the row when it closes. Tab stays inside, Esc and the scrim close it.
 - One drawer at a time. Switching to another item replaces the content instead of stacking a second drawer.
 
-Props: `open`, `onClose`, `title`, `description`, `icon`, `tone`, `src`, `name`, `actions`, `meta`, `metaEnd`, `width`, `footer`, `footerStart`, `layer`, `autoFocus`.
+Props: `open`, `onClose`, `title`, `description`, `icon`, `tone`, `src`, `name`, `actions`, `meta`, `metaEnd`, `width`, `footer`, `footerStart`, `children` (the body, which scrolls), `layer`, `bodyClassName` (a class on the body), `autoFocus` (default true; `false` leaves focus where it was when the drawer opens, and doesn't move it back on close).

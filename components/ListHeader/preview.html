@@ -1,0 +1,15 @@
+<!-- @dsCard group="Layout" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ListHeader</title></head>
+<body>
+<div id="root" style="padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{width:320,border:'1px solid var(--border)',borderRadius:'var(--radius-lg)',background:'var(--bg)'}},
+  h(A.ListHeader,{title:'All items',count:9,
+    actions:h(React.Fragment,null,h(A.IconButton,{icon:'arrow-up-down',label:'Sort: Recent',tip:false}),h(A.Button,{variant:'primary',size:'sm',icon:'plus'},'New')),
+    search:h(A.SearchField,{placeholder:'Search 9 items',shortcut:['⌘','F']})})));
+</script>
+</body>
+</html>

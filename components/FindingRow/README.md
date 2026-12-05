@@ -9,4 +9,4 @@ One item with everything Watchtower found wrong with it: the item tile, its name
 - `dismissed` mutes the row and adds a Dismissed badge. Show dismissed rows only when asked.
 - The whole row opens the item in a `Drawer` of `FixStep`s; fixes live there, not on the row.
 
-Props: `title`, `subtitle`, `name`, `letter`, `icon`, `src`, `issues` (`{label, severity}`), `impact`, `dismissed`, `active`, `onClick`.
+Props: `title`, `subtitle`, `name`, `letter`, `icon`, `src`, `solid` (an ink tile, as in `ItemIcon`), `issues` (`{label, severity}`), `impact`, `dismissed`, `active`, `onClick`.

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AuthCard</title></head>
+<body>
+<div id="root" style="padding:0 20px 20px;max-width:520px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.AuthCard,{footerStart:h(A.Button,{variant:'ghost',icon:'arrow-left'},'Back'),footer:h(A.Button,{variant:'primary',icon:'folder-open'},'Choose vault file')},h(A.KeyValueList,null,h(A.KeyValue,{label:'Current file',mono:true},'~/Library/Application Support/APM/vault.dat'),h(A.KeyValue,{label:'State'},'Vault found'))));
+</script>
+</body>
+</html>

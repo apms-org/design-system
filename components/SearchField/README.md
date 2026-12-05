@@ -6,4 +6,4 @@ The list search field.
 - Shows the shortcut (⌘K) while empty and a clear button once there is text. Esc clears.
 - Forwards its ref so a global ⌘K handler can focus it.
 
-Props: `value`, `defaultValue`, `onChange`, `placeholder`, `shortcut`, `size`.
+Props: `value`, `defaultValue`, `onChange`, `placeholder`, `shortcut` (default ⌘ K; `null` hides it), `size`. Other props go to the `Input` underneath.

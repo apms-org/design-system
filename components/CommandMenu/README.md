@@ -6,4 +6,4 @@ The ⌘K palette: jump to any item or run any action by typing.
 - Matches by prefix, then substring, then fuzzy. Arrow keys move, Enter runs, Esc closes.
 - Every screen and action in APM is reachable from here.
 
-Props: `open`, `onClose`, `groups` (`{label, limit, items: [{id, label, hint, icon, tile, kbd, keywords, onSelect}]}`), `placeholder`, `layer`, `defaultQuery`.
+Props: `open`, `onClose`, `groups` (`{label, limit, idleLimit, items: [{id, label, hint, icon, tile, kbd, keywords, onSelect}]}`; `limit` caps a group while you type, default 8, and `idleLimit` before you type, default `limit` or 6), `placeholder`, `layer`, `defaultQuery`.

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Inputs" height=130 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tag</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:12px;padding:24px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var s=React.useState(['Work','Personal']),spaces=s[0],set=s[1];
+  var ideas=['Family','Homelab','Clients','Finance'].filter(function(x){return spaces.indexOf(x)<0;});
+  var row={display:'flex',flexWrap:'wrap',gap:6};
+  return h(React.Fragment,null,
+    h('div',{style:row},h(A.Tag,{fixed:true,icon:'layers'},'Default'),
+      spaces.map(function(x){return h(A.Tag,{key:x,onRemove:function(){set(spaces.filter(function(y){return y!==x;}));}},x);})),
+    h('div',{style:row},ideas.map(function(x){return h(A.Tag,{key:x,onAdd:function(){set(spaces.concat([x]));}},x);})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

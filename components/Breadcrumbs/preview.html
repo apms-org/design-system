@@ -1,0 +1,15 @@
+<!-- @dsCard group="Navigation" height=130 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Breadcrumbs</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:14px;padding:20px;max-width:420px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h(A.Breadcrumbs,{items:[{icon:'globe',label:'Logins',onClick:function(){}}],current:'GitHub'}),
+  h(A.Breadcrumbs,{items:[{icon:'pencil',label:'Editing',accent:true}],current:'Notion'}),
+  h(A.Breadcrumbs,{items:[{icon:'trash-2',label:'Trash'}],current:'Old Dropbox login'})));
+</script>
+</body>
+</html>

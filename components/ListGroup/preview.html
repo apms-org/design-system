@@ -1,0 +1,18 @@
+<!-- @dsCard group="Vault" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ListGroup</title></head>
+<body>
+<div id="root" style="padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{width:320,padding:'0 8px 8px',border:'1px solid var(--border)',borderRadius:'var(--radius-lg)',background:'var(--bg)'}},
+  h(A.ListGroup,{label:'Today',count:2},
+    h(A.ItemRow,{title:'GitHub',subtitle:'maya@example.com',time:'2m',favorite:true,active:true}),
+    h(A.ItemRow,{title:'Deploy hook',subtitle:'3 variables',icon:'terminal',time:'1h'})),
+  h(A.ListGroup,{label:'This week',count:2},
+    h(A.ItemRow,{title:'Notion',subtitle:'maya@example.com',time:'2d',selected:true,active:true}),
+    h(A.ItemRow,{title:'Spotify',subtitle:'maya.k',time:'4d',alert:'warning',selected:true,active:true}))));
+</script>
+</body>
+</html>

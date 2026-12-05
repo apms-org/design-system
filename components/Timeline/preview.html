@@ -1,0 +1,25 @@
+<!-- @dsCard group="Vault" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Timeline</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:24px;padding:20px;max-width:620px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Commits(){
+  var o=React.useState('c2');
+  var rows=[['c1','SAVE','Added Deploy hook','69598efec85f','2m'],['c2','EDIT','Rotated password','1c0e4a9b2d77','1h'],['c3','SAVE','Added GitHub','b44f0d1e93a2','2d']];
+  return h(A.Timeline,null,rows.map(function(r,i){return h(A.TimelineItem,{key:r[0],current:i===0,open:o[0]===r[0],onToggle:function(){o[1](o[0]===r[0]?null:r[0]);},
+    summary:h(React.Fragment,null,h(A.Badge,{size:'sm',tone:r[1]==='EDIT'?'accent':'success'},r[1]),h('span',{style:{fontSize:13,fontWeight:500}},r[2]),h('span',{style:{flex:1}}),h('span',{style:{fontFamily:'var(--font-mono)',fontSize:12,color:'var(--text-tertiary)'}},r[3]),h('span',{style:{fontSize:12,color:'var(--text-tertiary)'}},r[4])),
+    actions:i>0&&h(A.Button,{size:'sm',icon:'rotate-ccw'},'Restore this version')},
+    h(A.KeyValueList,null,h(A.KeyValue,{label:'Commit',mono:true},r[3]),h(A.KeyValue,{label:'Signature'},h(A.Badge,{size:'sm',tone:'success',icon:'check-check'},'Verified'))));}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h(A.Timeline,null,
+    h(A.TimelineItem,{current:true,title:'Current version',meta:'Nov 30, 2026, 10:59 AM',aside:h(A.Badge,{size:'sm'},'Now')}),
+    h(A.TimelineItem,{title:'Nov 29, 2026, 11:33 PM',meta:'Changed password',aside:h(A.Button,{size:'sm',variant:'ghost',icon:'rotate-ccw'},'Restore')},
+      h(A.DiffRow,{label:'Password',from:'••••••',to:'••••••'}))),
+  h(Commits)));
+</script>
+</body>
+</html>

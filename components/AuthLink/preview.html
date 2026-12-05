@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AuthLink</title></head>
+<body>
+<div id="root" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(A.AuthLink,{dot:true},'Personal vault · 21 items'),h(A.AuthLink,{icon:'arrow-left'},'Back to Personal vault'),h(A.AuthLink,{size:'sm',iconRight:'chevron-up'},'More options'),h(A.AuthLink,{size:'sm',href:'#'},'Documentation')));
+</script>
+</body>
+</html>

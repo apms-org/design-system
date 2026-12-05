@@ -1,0 +1,14 @@
+<!-- @dsCard group="Display" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SectionHeading</title></head>
+<body>
+<div id="root" style="padding:0 24px 16px;max-width:620px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h(A.SectionHeading,{title:'Version history',aside:'Kept inside the item. Whole-vault history lives in History.'}),
+  h(A.SectionHeading,{title:'Trust score',aside:h(A.Badge,{tone:'success',dot:true},'Low risk')})));
+</script>
+</body>
+</html>

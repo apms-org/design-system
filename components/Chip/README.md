@@ -7,4 +7,4 @@ A small rounded button that filters a list or applies a preset.
 - `count` adds how many items the filter matches after the label, in tabular numerals. Watchtower's filters read "All 18", "Weak 4".
 - One or two words each. For two to four exclusive options with no wrapping, use `SegmentedControl`.
 
-Props: `selected`, `icon`, `count`, `disabled`, `onClick`, `children`.
+Props: `selected`, `icon`, `count`, `disabled`, `onClick`, `children`, `title` (a native tooltip).

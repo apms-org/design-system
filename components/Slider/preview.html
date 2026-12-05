@@ -1,12 +1,19 @@
-<!-- @dsCard group="Inputs" height=88 -->
+<!-- @dsCard group="Inputs" height=180 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Slider</title></head>
 <body>
-<div id="root" style="display:flex;padding:24px"></div>
+<div id="root" style="display:flex;flex-direction:column;gap:18px;padding:24px;max-width:460px"></div>
 <script>
 var A=window.APM,h=React.createElement;
-ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'flex',alignItems:'center',gap:14,width:340}},h(A.Slider,{label:'Length',min:8,max:64,defaultValue:24}),h('span',{style:{fontFamily:'var(--font-mono)',fontSize:13,width:24,textAlign:'right'}},'24')));
+function Demo(){
+  var a=React.useState(24),b=React.useState(256),c=React.useState(3);
+  return h(React.Fragment,null,
+    h(A.Slider,{title:'Length',label:'Length',min:8,max:64,value:a[0],onChange:a[1],readout:true}),
+    h(A.Slider,{title:'Memory',description:'Per unlock',label:'Memory',min:32,max:1024,step:32,value:b[0],onChange:b[1],readout:function(v){return v+' MiB';}}),
+    h(A.Slider,{title:'Trustees',description:'People who each hold a share',label:'Trustees',min:2,max:10,value:c[0],onChange:c[1],readout:true}));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
 </script>
 </body>
 </html>

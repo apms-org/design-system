@@ -7,6 +7,7 @@ One labelled value in an item, inside a `FieldGroup`.
 - Clicking the value copies it. The copy button turns into a check and a "Copied" pill springs in. Pair every copy with a `Toast`.
 - Children render under the value: a `StrengthMeter` under passwords. Pass `totp` (a base32 secret) to render a live `TotpCode` as the value; copying takes the current code.
 - `href` renders the value as an outbound link; `copyable={false}` for read-only facts.
+- For a secret the page does not hold yet, leave out `value` and pass `onReveal`: it is called the first time someone reveals the field and resolves to the value (or `null` to stay masked). Reveal is disabled while it runs. `length` sets the mask before the value is known. `copy` replaces the built-in clipboard write, for example to copy through a background page that clears the clipboard later; resolve `false` to skip the Copied state.
 - `FieldGroup` wraps the rows: `surface`, `radius-lg`, hairline dividers.
 
-Props: `label`, `icon`, `value`, `copyValue`, `secret`, `mono`, `href`, `totp`, `reveal`, `pinned`, `copyable`, `onCopy`, `children`, `extra`.
+Props: `label`, `icon`, `value`, `copyValue`, `secret`, `mono`, `multiline` (keeps line breaks, for keys and notes, and scrolls past 220px; a revealed multiline secret is not colorized), `href`, `totp`, `reveal`, `pinned`, `copyable`, `onCopy`, `onReveal`, `copy`, `length`, `children`, `extra`.

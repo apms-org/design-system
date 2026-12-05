@@ -1,0 +1,21 @@
+<!-- @dsCard group="Display" height=330 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Table</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:20px;padding:20px;max-width:640px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+var mono={fontFamily:'var(--font-mono)',fontSize:12};
+function row(t,a,d,danger){return h(A.TableRow,{key:t,tone:danger?'danger':undefined},h('span',{style:{fontSize:12,color:'var(--text-tertiary)'}},t),h('span',{style:Object.assign({color:danger?'var(--danger)':'var(--text)'},mono)},a),h('span',{style:{color:'var(--text)'}},d));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h(A.Table,{columns:'136px 150px minmax(0,1fr)',hover:true},
+    row('Nov 30, 10:59 AM','VAULT_UNLOCKED','Desktop unlock via password'),
+    row('Nov 30, 10:58 AM','UNLOCK_FAILED','Wrong master password',true),
+    row('Nov 29, 11:33 PM','VAULT_SAVED','Added GitHub')),
+  h(A.Table,{variant:'inset',columns:'112px minmax(0,1fr) 14px minmax(0,1fr)',head:['Setting','Now','','After']},
+    h(A.TableRow,null,h('span',null,'Memory'),h('span',{style:mono},'64 MiB'),h(A.Icon,{name:'arrow-right',size:12}),h('span',{style:Object.assign({color:'var(--accent)'},mono)},'256 MiB')),
+    h(A.TableRow,null,h('span',null,'Cipher'),h('span',{style:mono},'AES-256-GCM'),h(A.Icon,{name:'arrow-right',size:12}),h('span',{style:mono},'AES-256-GCM')))));
+</script>
+</body>
+</html>

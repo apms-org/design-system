@@ -9,4 +9,4 @@ The action button. Secondary is the default; primary is ink and appears at most 
 - Pass `href` to render a link that looks like a button.
 - `link` is an accent text button that sits inside a sentence ("No details yet. Add some", "Choose another file"). It takes the surrounding font size.
 
-Props: `variant`, `size`, `icon`, `iconRight`, `kbd`, `loading`, `block`, `href`, `disabled`, `children`.
+Props: `variant`, `size`, `icon`, `iconRight`, `kbd`, `loading`, `block`, `href`, `type` (default `button`; `submit` inside a form), `disabled`, `children`, plus every native button prop.

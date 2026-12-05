@@ -1,0 +1,19 @@
+<!-- @dsCard group="Inputs" height=470 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DatePicker</title></head>
+<body>
+<div id="root" style="display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:20px;padding:24px;min-height:420px;align-content:start"></div>
+<script>
+var A=window.APM,h=React.createElement;
+var today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+function Demo(){
+  var a=React.useState('1994-03-12'),b=React.useState('');
+  return h(React.Fragment,null,
+    h(A.DatePicker,{label:'Date of birth',value:a[0],onChange:a[1],max:iso,startView:'year'}),
+    h(A.DatePicker,{label:'Expires',value:b[0],onChange:b[1],min:iso,placeholder:'Pick a date'}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

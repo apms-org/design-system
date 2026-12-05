@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Code</title></head>
+<body>
+<div id="root" style="display:flex;flex-direction:column;gap:10px;padding:24px;font-size:13px;line-height:20px;color:var(--text-secondary)"></div>
+<script>
+var A=window.APM,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+  h('span',null,'No assistants to set up. Run ',h(A.Code,null,'pm mcp add'),' in a terminal.'),
+  h('span',null,'Stored in ',h(A.Code,null,'audit.json'),' in the APM config folder.'),
+  h('span',null,'Listening on ',h(A.Code,null,'127.0.0.1:8743'),'. Loopback only.')));
+</script>
+</body>
+</html>

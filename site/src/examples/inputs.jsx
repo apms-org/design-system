@@ -236,7 +236,7 @@ export function ChoiceTile_Arrows() {
     <Stack gap={8} width={420}>
       <ChoiceTile variant="list" arrow icon="plus" title="Create a new vault" description="Set a master password and pick how hard the key is to crack." />
       <ChoiceTile variant="list" arrow icon="folder-open" title="Open an existing vault" description="Choose a vault.dat made by pm or another Mac." />
-      <ChoiceTile variant="list" arrow icon="cloud-upload" title="Restore from cloud" description="Download your vault from Google Drive, GitHub or Dropbox." />
+      <ChoiceTile variant="list" arrow icon="cloud" title="Sign in to your APM account" description="Get your vault from a device that already syncs." />
     </Stack>
   );
 }

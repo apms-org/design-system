@@ -1,0 +1,21 @@
+<!-- @dsCard group="Overlays" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ToastHost</title></head>
+<body>
+<div id="root" style="position:relative;height:160px;margin:20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);max-width:380px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var s=React.useState(null),n=React.useRef(0);
+  var push=function(t){n.current++;s[1](Object.assign({key:n.current},t));};
+  return h(React.Fragment,null,
+    h('div',{style:{display:'flex',gap:8,padding:12}},
+      h(A.Button,{size:'sm',icon:'copy',onClick:function(){push({title:'Copied password',countdown:30});}},'Copy password'),
+      h(A.Button,{size:'sm',onClick:function(){push({title:'Moved to Trash',tone:'neutral',icon:'trash-2'});}},'Delete')),
+    h(A.ToastHost,{toast:s[0],placement:'contained',onClear:function(){s[1](null);}}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>
