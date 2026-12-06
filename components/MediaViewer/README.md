@@ -12,3 +12,7 @@ One file over the whole window, the way Photos and Google Photos open a picture.
 - `children` replace the media, for a file that needs its password first or one that failed to load.
 
 Props: `src`, `kind`, `name`, `meta`, `position`, `actions`, `info`, `onClose`, `onPrev`, `onNext`, `onError`, `children`, `label`, `className`.
+
+## Window chrome
+
+The viewer opts out of the window's drag region (`app-region: no-drag`), so its buttons work under a hidden-inset title bar. Set `--mv-lead` to the width the traffic lights need (the app uses 84px under `html[data-titlebar="inset"]`); it defaults to 16px.
