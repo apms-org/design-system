@@ -47,7 +47,7 @@ async function main() {
   for (const p of [path.join(site, "css"), path.join(site, "index.html"), path.join(root, "tokens.css"), path.join(root, "components"), path.join(root, "patterns"), path.join(root, "assets"), path.join(root, "fonts")]) {
     if (fs.existsSync(p)) fs.watch(p, { recursive: fs.statSync(p).isDirectory() }, refresh);
   }
-  server.on("error", (err) => { console.error(err.code === "EADDRINUSE" ? "Port " + port + " is busy. Stop the other server or run with PORT=4419 npm run dev." : err.message); process.exit(1); });
+  server.on("error", (err) => { console.error(err.code === "EADDRINUSE" ? "Port " + port + " is busy. Stop the other server or run with PORT=4419 pnpm dev." : err.message); process.exit(1); });
   server.listen(port, "127.0.0.1", () => console.log("APM design system running at http://127.0.0.1:" + port + "/ (Ctrl+C to stop)"));
   const stop = () => { watcher.close(); server.close(); process.exit(0); };
   process.on("SIGINT", stop);

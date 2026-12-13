@@ -5,7 +5,7 @@ const { useState } = React;
 
 const JSX_RE = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?)([A-Za-z][\w.]*)|(\/?>)|\b(const|let|var|return|function|true|false|null|undefined|new|if|else|export|import|from|default)\b|([A-Za-z_$][\w$-]*)(?==)|\b(\d+(?:\.\d+)?)\b|([{}()[\]])/g;
 const CSS_RE = /(--[\w.\\-]+)|("(?:[^"\\\n]|\\.)*")|(#[0-9a-fA-F]{3,8})\b|\b(\d+(?:\.\d+)?(?:px|ms|em|%)?)|([a-z-]+)(?=\s*:)|([{}();])/g;
-const SH_RE = /^(\$|>)(?= )|("(?:[^"\\\n]|\\.)*")|(--?[\w-]+)|\b(npm|node|pm|cd|open|git)\b/gm;
+const SH_RE = /^(\$|>)(?= )|("(?:[^"\\\n]|\\.)*")|(--?[\w-]+)|\b(pnpm|npm|yarn|node|pm|cd|open|git)\b/gm;
 
 function tokenize(code, lang) {
   const out = [];

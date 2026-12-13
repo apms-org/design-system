@@ -5,10 +5,10 @@ This folder is the one source of the APM design system: tokens, fonts, icons, th
 ## Open it
 
 ```sh
-npm install
-npm run dev         # dev server with live reload on http://127.0.0.1:4418
-npm run build       # static site in dist/
-npm run pdf         # dist/APM-Design-System.pdf
+pnpm install
+pnpm dev     # dev server with live reload on http://127.0.0.1:4418
+pnpm build   # static site in dist/
+pnpm pdf     # dist/APM-Design-System.pdf
 ```
 
 - `dev` builds once, watches `site/`, the tokens, the components, the icons and the README, and reloads the open page after every change. Set `PORT=4419` to use another port. Stop it with Ctrl+C.
@@ -17,13 +17,13 @@ npm run pdf         # dist/APM-Design-System.pdf
 
 ## Dependencies
 
-The design system stands alone. Its only dependencies are `rolldown` (the bundler) and `electron` (the PDF printer), pinned in `package-lock.json`. Run `npm install` once after cloning; if they are missing, every script stops and says so. Nothing is fetched from the network at build or print time. Node 20.19 or 22.12 or newer.
+The design system stands alone. Its only dependencies are `rolldown` (the bundler) and `electron` (the PDF printer), pinned in `pnpm-lock.yaml`. Run `pnpm install` once after cloning; if they are missing, every script stops and says so. Nothing is fetched from the network at build or print time. Node 20.19 or 22.12 or newer.
 
 ## How the app uses it
 
-The desktop app keeps its own copy of `tokens.css`, `themes.js`, `components/bundle.css`, `components/bundle.js`, `components/index.d.ts` and `fonts/` in `GUI/vendor/design-system`, so it builds without this folder. Change a token or a component here, then run `npm run ds:sync` in the app and commit its vendor folder. Screens read components from `window.APM`.
+The desktop app keeps its own copy of `tokens.css`, `themes.js`, `components/bundle.css`, `components/bundle.js`, `components/index.d.ts` and `fonts/` in `GUI/vendor/design-system`, so it builds without this folder. Change a token or a component here, then run `pnpm ds:sync` in the app and commit its vendor folder. Screens read components from `window.APM`.
 
-The browser extension keeps the same tokens, bundle, types, fonts and React builds in `extension/vendor/design-system`, plus `patterns/extension.css`, which styles every extension surface: the toolbar popup, the field menu, the save and update notes, the toasts, the passkey sheets and the options page. The same file sizes the pages through the `page-popup`, `page-frame` and `page-options` class on each page's `html`, so the extension needs no stylesheet of its own; only the field icon keeps a few inline styles, because it lives in the page's document. Change a surface in `patterns/extension.css`, then run `npm run ds:sync` and `npm run build` in `extension/`. The Browser extension page (`#/extension`) renders every surface from the same file.
+The browser extension keeps the same tokens, bundle, types, fonts and React builds in `extension/vendor/design-system`, plus `patterns/extension.css`, which styles every extension surface: the toolbar popup, the field menu, the save and update notes, the toasts, the passkey sheets and the options page. The same file sizes the pages through the `page-popup`, `page-frame` and `page-options` class on each page's `html`, so the extension needs no stylesheet of its own; only the field icon keeps a few inline styles, because it lives in the page's document. Change a surface in `patterns/extension.css`, then run `pnpm ds:sync` and `pnpm build` in `extension/`. The Browser extension page (`#/extension`) renders every surface from the same file.
 
 ## Layout
 

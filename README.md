@@ -189,7 +189,7 @@ Motion confirms that something happened. It never decorates.
 - Settings, MCP uses `mcp`, the Model Context Protocol mark, in the nav. It is the one icon that isn't Lucide: the official logo redrawn as three strokes on the 24 grid, at the mark's own 1.5 stroke so its parallel lines stay apart at 16px. Never use it for anything but MCP.
 - Assistant logos in Settings, MCP ship with the app, taken from Simple Icons or the vendor's own site, and are never fetched while it runs. One-color marks draw in `currentColor`, so they follow the label in both themes; multicolor marks keep their colors and must read on light and dark. An assistant without a mark keeps its monogram.
 - The brand mark is the bird from the app icon. Use `Mark` with `tile` for the app icon (lock screen, space switcher) and bare `Mark` in running text. Never recolor the tile or rotate the bird.
-- The macOS app icon has one source: `GUI/build/AppIcon.icon`, an Icon Composer document. It is the bird (`Assets/bird.svg`, the same paths as `brand/square`) as a white glass layer over the `mark-tile` fill. Edit it in Icon Composer and check all four styles, Default, Dark, Clear and Tinted, before you ship. Packaging compiles it into `Assets.car`, so macOS 26 and later draw the glass, the Dock shadow and the styles themselves. `GUI/build/icon.icns` is the fallback for older macOS; rebuild it whenever the bird changes. Never set a Dock image in a packaged build, because a bitmap replaces the system treatment. `npm run icon:dev` in `GUI/` renders the Default style for development runs.
+- The macOS app icon has one source: `GUI/build/AppIcon.icon`, an Icon Composer document. It is the bird (`Assets/bird.svg`, the same paths as `brand/square`) as a white glass layer over the `mark-tile` fill. Edit it in Icon Composer and check all four styles, Default, Dark, Clear and Tinted, before you ship. Packaging compiles it into `Assets.car`, so macOS 26 and later draw the glass, the Dock shadow and the styles themselves. `GUI/build/icon.icns` is the fallback for older macOS; rebuild it whenever the bird changes. Never set a Dock image in a packaged build, because a bitmap replaces the system treatment. `pnpm icon:dev` in `GUI/` renders the Default style for development runs.
 
 Item type icons, by the groups of the New item dialog:
 
@@ -231,7 +231,7 @@ Mount the real components from the bundle (`window.APM`). Each card in the index
 
 ## Browser extension
 
-APM for Chrome fills logins, one-time codes and passkeys from the vault through the APM app on the same computer, or through `pm` when the app is closed. It never opens `vault.dat` and never holds the master password or a private key. Its surfaces are built from the same tokens and components, plus the classes in `patterns/extension.css`, which the extension copies with `npm run ds:sync`.
+APM for Chrome fills logins, one-time codes and passkeys from the vault through the APM app on the same computer, or through `pm` when the app is closed. It never opens `vault.dat` and never holds the master password or a private key. Its surfaces are built from the same tokens and components, plus the classes in `patterns/extension.css`, which the extension copies with `pnpm ds:sync`.
 
 | Surface | Root class | Size | Where it lives |
 | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ The iPhone and Android apps are being rebuilt natively, from the same tokens and
 
 - **iPhone is SwiftUI.** Text is SF Pro through Apple's text styles, icons are SF Symbols (`ApmIcon` maps each design-system icon name to one), and system controls such as the tab bar and segmented controls keep iOS Liquid Glass.
 - **Android is Jetpack Compose.** Text is Geist at the same sizes, in sp. Icons are APM's own set, not Material icons.
-- **The native ports live in `native/ios` (a Swift package) and `native/android`.** Their token files, `ApmTokens.swift` and `ApmTokens.kt`, are generated from `tokens.json` and `themes.js` by `scripts/native-tokens.mjs` (`npm run tokens:native`; `npm run build` runs it too). Never edit them by hand: change the tokens and run the script.
+- **The native ports live in `native/ios` (a Swift package) and `native/android`.** Their token files, `ApmTokens.swift` and `ApmTokens.kt`, are generated from `tokens.json` and `themes.js` by `scripts/native-tokens.mjs` (`pnpm tokens:native`; `pnpm build` runs it too). Never edit them by hand: change the tokens and run the script.
 - **Text follows the phone's text-size setting.** The sizes below are at the default size. On iPhone each style is an Apple text style, so it scales with Dynamic Type.
 - **Touch targets are at least 44 pt on iPhone and 48 dp on Android** (`touch-min`), in both directions. When the drawn control is smaller, pad its hit area.
 - **Switches use APM's `primary`, not iOS green.** The track is ink in light and near-white in dark, with an `on-primary` thumb, as on desktop.

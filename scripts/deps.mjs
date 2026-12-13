@@ -9,7 +9,7 @@ const require = createRequire(path.join(pkgDir, "package.json"));
 
 function fail(name, err) {
   const first = String((err && err.message) || err).split("\n")[0];
-  console.error("Missing " + name + ". Install the design system's dependencies once with: npm install");
+  console.error("Missing " + name + ". Install the design system's dependencies once with: pnpm install");
   console.error("(" + first + ")");
   process.exit(1);
 }
@@ -24,6 +24,6 @@ export async function loadRolldown() {
 export function electronBinary() {
   let bin;
   try { bin = require("electron"); } catch (err) { fail("electron", err); }
-  if (typeof bin !== "string" || !fs.existsSync(bin)) fail("the Electron binary", new Error("run npm install again, or npm rebuild electron"));
+  if (typeof bin !== "string" || !fs.existsSync(bin)) fail("the Electron binary", new Error("run pnpm install again, or delete node_modules/electron and run pnpm install"));
   return bin;
 }
