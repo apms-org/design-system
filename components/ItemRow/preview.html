@@ -1,4 +1,4 @@
-<!-- @dsCard group="Vault" height=220 -->
+<!-- @dsCard group="Vault" height=420 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>ItemRow</title></head>
@@ -7,7 +7,7 @@
 <script>
 var A=window.APM,h=React.createElement;
 var vercel="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 65'%3E%3Cpath d='M38 0 76 65H0z' fill='%23000'/%3E%3C/svg%3E";
-ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:324,display:'flex',flexDirection:'column',gap:1}},h(A.ItemRow,{title:'GitHub',subtitle:'aarav-m',time:'2m',favorite:true,active:true}),h(A.ItemRow,{title:'homelab ed25519',subtitle:'SHA256:9fQ2...c1Lw',icon:'terminal',mono:true,time:'Mon'}),h(A.ItemRow,{title:'Vercel',subtitle:'aarav@example.com',src:vercel,time:'Mon',alert:'warning'})));
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{width:324,display:'flex',flexDirection:'column',gap:1}},h(A.ItemRow,{title:'GitHub',subtitle:'aarav-m',time:'2m',favorite:true,active:true}),h(A.ItemRow,{title:'homelab ed25519',subtitle:'SHA256:9fQ2...c1Lw',icon:'terminal',mono:true,time:'Mon'}),h(A.ItemRow,{title:'Vercel',subtitle:'aarav@example.com',src:vercel,time:'Mon',alert:'warning'}),h('div',{style:{height:16}}),h(A.ItemRow,{title:'NEXT_PUBLIC_LOGOUT_ROUTE',subtitle:'/logout',time:'now',checked:false}),h(A.ItemRow,{title:'NEXT_PUBLIC_LOGIN_ROUTE',subtitle:'/login',time:'now',selected:true,checked:true}),h(A.ItemRow,{title:'NEXT_PUBLIC_CALLBACK_ROUTE',subtitle:'/auth/callback',time:'now',selected:true,checked:true})));
 </script>
 </body>
 </html>

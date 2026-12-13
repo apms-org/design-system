@@ -14,11 +14,18 @@ function Commits(){
     actions:i>0&&h(A.Button,{size:'sm',icon:'rotate-ccw'},'Restore this version')},
     h(A.KeyValueList,null,h(A.KeyValue,{label:'Commit',mono:true},r[3]),h(A.KeyValue,{label:'Signature'},h(A.Badge,{size:'sm',tone:'success',icon:'check-check'},'Verified'))));}));
 }
+function Versions(){
+  var o=React.useState('v1');
+  var muted={fontSize:12.5,color:'var(--text-tertiary)'};
+  return h(A.Timeline,null,
+    h(A.TimelineItem,{current:true,title:'Current version',aside:h('span',{style:muted},'Nov 29, 2026, 8:10 PM')}),
+    h(A.TimelineItem,{open:o[0]==='v1',onToggle:function(){o[1](o[0]==='v1'?null:'v1');},summary:h(React.Fragment,null,h('span',{style:{flex:1,fontSize:13}},'Username changed'),h('span',{style:muted},'Nov 2, 2026, 9:14 AM')),actions:h(A.Button,{size:'sm',icon:'rotate-ccw'},'Restore this version')},
+      h(A.KeyValueList,null,h(A.KeyValue,{label:'Username'},'aarav@icloud.com \u2192 aarav@me.com'))),
+    h(A.TimelineItem,{open:o[0]==='v2',onToggle:function(){o[1](o[0]==='v2'?null:'v2');},summary:h(React.Fragment,null,h('span',{style:{flex:1,fontSize:13}},'Two-factor code changed'),h('span',{style:muted},'Oct 25, 2026, 4:31 PM')),actions:h(A.Button,{size:'sm',icon:'rotate-ccw'},'Restore this version')},
+      h(A.KeyValueList,null,h(A.KeyValue,{label:'Two-factor code'},'Replaced'))));
+}
 ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
-  h(A.Timeline,null,
-    h(A.TimelineItem,{current:true,title:'Current version',meta:'Nov 30, 2026, 10:59 AM',aside:h(A.Badge,{size:'sm'},'Now')}),
-    h(A.TimelineItem,{title:'Nov 29, 2026, 11:33 PM',meta:'Changed password',aside:h(A.Button,{size:'sm',variant:'ghost',icon:'rotate-ccw'},'Restore')},
-      h(A.DiffRow,{label:'Password',from:'••••••',to:'••••••'}))),
+  h(Versions),
   h(Commits)));
 </script>
 </body>
