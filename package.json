@@ -2,6 +2,7 @@
   "name": "apm-design-system",
   "version": "1.6.0",
   "private": true,
+  "author": "aaravmaloo <aaravmaloo06@gmail.com>",
   "description": "The APM design system: tokens, components, guidelines, and the documentation site built with them.",
   "type": "module",
   "scripts": {
