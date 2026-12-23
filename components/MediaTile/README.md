@@ -1,15 +1,15 @@
 # MediaTile
 
-One file in the Vault gallery, square, like a tile in Photos.
+One file of the Vault: a picture with its name under it in a grid, or a row with columns in a list.
 
-- A photo or a video with a thumbnail fills the tile edge to edge. Its name is not drawn on the picture; it is the tile's label and tooltip, and the viewer shows it.
-- A video carries a small `play` badge in the bottom-right corner, with its length when pm knows it.
-- A file without a thumbnail shows its type icon (`image`, `video`, `music`), its name and its size. Audio always looks like this.
-- A file with its own password is `locked`: no thumbnail (pm keeps none), a `lock-keyhole` icon and "Password protected".
-- `onSelect` adds a check circle in the top-left corner that shows on hover, as in Google Photos; a selected tile gets an `accent` ring.
-- `menu` sits in the top-right corner on hover: put an ellipsis `IconButton` in a `Menu` there (Rename, Set password, Export, Delete). The tile does not clip it.
-- `onContextMenu` gets the right-click; open the same actions at the pointer, as Photos does.
-- `progress` (0 to 1) draws a `Progress` bar across the foot while the file uploads.
+- A photo or video keeps its own shape (`ratio`, width over height, held between 0.62 and 2.4), so a scan is never cropped to a blank square. Without `ratio` the tile measures the thumbnail once it loads.
+- The name and one line of facts ("JPG · 171 KB") are always under the picture, never on it.
+- A video carries a play badge with its length in the bottom-left corner.
+- A recording shows its real waveform. Its `thumb` is a white-on-black picture used as a mask, so it takes the theme's ink. Without one it shows the `audio-lines` icon.
+- A file with its own password is `locked`: a square with a lock, and a small lock before its facts. pm keeps no thumbnail for it.
+- `onSelect` adds a check circle that shows on hover. ⌘-click and Shift-click select too; the event is passed on, so the grid's owner can take a range. While `selecting`, every check shows and a click toggles instead of opening. A selected tile insets its picture inside an `accent` ring.
+- `menu` sits in the top-right corner on hover: an ellipsis `IconButton` in a `Menu`. `onContextMenu` opens the same actions at the pointer.
+- `view="list"` draws a row: thumbnail, name, Length, Type, Size and Added.
 - Enter or Space opens the file. Put tiles in a `MediaGrid` for arrow-key movement.
 
-Props: `type`, `name`, `thumb`, `locked`, `duration`, `size`, `detail`, `selected`, `onSelect`, `onOpen`, `onContextMenu`, `menu`, `progress`, `className`, `style`.
+Props: `view`, `type`, `name`, `thumb`, `ratio`, `locked`, `duration`, `size`, `kind`, `added`, `detail`, `selected`, `selecting`, `onSelect`, `onOpen`, `onContextMenu`, `menu`, `className`, `style`.

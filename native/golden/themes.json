@@ -11,7 +11,7 @@
         "b1": "#232326",
         "t1": "#f5f5f7",
         "t2": "#a1a1a6",
-        "accent": "#0a84ff"
+        "accent": "#e5e5ea"
       },
       "output": {
         "vars": {
@@ -31,9 +31,9 @@
           "--primary": "#f5f5f7",
           "--primary-hover": "#d3d3d4",
           "--on-primary": "#000000",
-          "--accent": "#0a84ff",
-          "--accent-hover": "#399bfd",
-          "--accent-soft": "#021529",
+          "--accent": "#e5e5ea",
+          "--accent-hover": "#e8e8ed",
+          "--accent-soft": "#252525",
           "--on-accent": "#000000",
           "--success": "#3ecf8e",
           "--success-soft": "#0a2117",

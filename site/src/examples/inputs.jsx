@@ -100,7 +100,6 @@ export function Switch_States() {
 export function SegmentedControl_Text() {
   return (
     <Stack align="flex-start">
-      <SegmentedControl label="Clipboard timeout" options={["15s", "30s", "60s", "Never"]} defaultValue="30s" />
       <SegmentedControl label="Type" options={["All", "Logins", "Keys"]} defaultValue="All" />
     </Stack>
   );
@@ -205,13 +204,14 @@ export function ChoiceTile_Tiles() {
 }
 
 export function ChoiceTile_List() {
-  const [profile, setProfile] = useState("hardened");
+  const [level, setLevel] = useState("hardened");
+  const time = (t) => <span className="small" style={{ color: "var(--text-secondary)" }}>Unlocks in about {t}</span>;
   return (
     <Stack width={560}>
-      <ChoiceGroup columns={1} label="Encryption profile" value={profile} onChange={setProfile}>
-        <ChoiceTile variant="list" value="standard" icon="shield" title="Standard" description="Fast unlocks on any machine. Strong against offline guessing." meta="Argon2id · t=3 · 64 MiB · p=2 · unlock about 0.3s" />
-        <ChoiceTile variant="list" value="hardened" icon="shield-check" title="Hardened" badge={<Badge tone="accent" size="sm">Recommended</Badge>} description="Four times the memory cost. Recommended for most Macs." meta="Argon2id · t=5 · 256 MiB · p=4 · unlock about 1s" />
-        <ChoiceTile variant="list" value="paranoid" icon="lock-keyhole" title="Paranoid" description="The highest cost APM offers. Each guess needs 512 MiB." meta="Argon2id · t=6 · 512 MiB · p=4 · unlock about 2s" />
+      <ChoiceGroup columns={1} compact label="Encryption level" value={level} onChange={setLevel}>
+        <ChoiceTile variant="list" compact value="standard" title="Standard" trailing={time("0.2s")} />
+        <ChoiceTile variant="list" compact value="hardened" title="Hardened" badge={<Badge size="sm">Recommended</Badge>} trailing={time("1s")} />
+        <ChoiceTile variant="list" compact value="paranoid" title="Paranoid" trailing={time("2s")} />
       </ChoiceGroup>
     </Stack>
   );
@@ -260,7 +260,7 @@ export const specs = {
   Chip_Presets: { caption: "Preset chips act once and have no selected state.", span: "half" },
   Hint_Tones: { caption: "Help, a warning, and an error with the fix. Danger hints are announced." },
   ChoiceTile_Tiles: { caption: "Two columns of tiles in a `ChoiceGroup`: where an import comes from." },
-  ChoiceTile_List: { caption: "`variant=\"list\"` in one column: the encryption profile, with the numbers in `meta`.", height: 340 },
+  ChoiceTile_List: { caption: "`variant=\"list\"` in one column: the encryption level, with the one fact to compare in `trailing`.", height: 240 },
   ChoiceTile_Compact: { caption: "`compact` one-line rows with a `leading` dot and a `trailing` count: moving items to a space.", span: "half", height: 240 },
   ChoiceTile_Arrows: { caption: "`arrow` tiles lead to the next screen. They are buttons, not a radio group.", span: "half", height: 300 }
 };

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Layout" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Disclosure</title></head>
+<body>
+<div id="root" style="padding:20px;max-width:680px"></div>
+<script>
+var A=window.APM,h=React.createElement;
+function Demo(){
+  var s=React.useState('standard');
+  var tile=function(v,t,time,badge){return h(A.ChoiceTile,{key:v,variant:'list',compact:true,value:v,title:t,badge:badge&&h(A.Badge,{size:'sm'},'Recommended'),trailing:h('span',{style:{fontSize:13,color:'var(--text-secondary)'}},'Unlocks in about '+time)});};
+  return h(A.Card,{title:'Encryption',description:'Your vault is always encrypted. Stronger levels are harder to crack but unlock more slowly.'},
+    h(A.ChoiceGroup,{label:'Encryption level',columns:1,compact:true,value:s[0],onChange:s[1]},tile('standard','Standard','0.2s'),tile('hardened','Hardened','1s',true),tile('paranoid','Paranoid','2s')),
+    h(A.Disclosure,{summary:'Argon2id · AES-256-GCM',defaultOpen:true},
+      h(A.SettingRow,{title:'Cipher',description:'Both are equally secure.'},h(A.Select,{size:'sm',ariaLabel:'Cipher',options:['AES-256-GCM','XChaCha20-Poly1305']}))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

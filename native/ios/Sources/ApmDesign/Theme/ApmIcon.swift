@@ -6,7 +6,7 @@ import SwiftUI
 public enum ApmIcon {
     public static let symbols: [String: String] = [
         "activity": "waveform.path.ecg", "archive": "archivebox", "arrow-left": "arrow.left", "arrow-right": "arrow.right",
-        "arrow-up-down": "arrow.up.arrow.down", "arrow-up-right": "arrow.up.right", "at-sign": "at", "award": "rosette",
+        "arrow-up-down": "arrow.up.arrow.down", "arrow-up-right": "arrow.up.right", "at-sign": "at", "audio-lines": "waveform", "award": "rosette",
         "badge-check": "checkmark.seal", "bell": "bell", "book-open": "book", "bot": "brain", "building-2": "building.2",
         "calendar": "calendar", "check-check": "checklist.checked", "check": "checkmark", "chevron-down": "chevron.down",
         "chevron-left": "chevron.left", "chevron-right": "chevron.right", "chevron-up": "chevron.up",
@@ -31,7 +31,7 @@ public enum ApmIcon {
         "mail": "envelope", "map-pin": "mappin", "maximize-2": "arrow.up.left.and.arrow.down.right",
         "mcp": "point.3.connected.trianglepath.dotted", "minus": "minus", "monitor": "desktopcomputer", "moon": "moon",
         "mouse-pointer-click": "cursorarrow.click", "music": "music.note", "network": "network", "package": "shippingbox",
-        "palette": "paintpalette", "panel-left": "sidebar.left", "pencil": "pencil", "phone": "phone", "pill": "pills",
+        "palette": "paintpalette", "panel-left": "sidebar.left", "pause": "pause.fill", "pencil": "pencil", "phone": "phone", "pill": "pills",
         "plane": "airplane", "play": "play.fill", "plug": "powerplug", "plus": "plus", "power": "power", "puzzle": "puzzlepiece", "qr-code": "qrcode",
         "radar": "dot.radiowaves.left.and.right", "refresh-ccw": "arrow.counterclockwise", "refresh-cw": "arrow.clockwise",
         "rotate-ccw": "arrow.uturn.backward", "rotate-cw": "arrow.uturn.forward", "save": "square.and.arrow.down",
@@ -43,7 +43,7 @@ public enum ApmIcon {
         "terminal": "terminal", "ticket": "ticket", "timer": "timer", "trash-2": "trash", "trash": "trash",
         "triangle-alert": "exclamationmark.triangle", "undo-2": "arrow.uturn.backward", "unlink": "scissors",
         "upload": "arrow.up.to.line", "user-round": "person.crop.circle", "user": "person", "users": "person.2",
-        "video": "video", "webhook": "point.3.filled.connected.trianglepath.dotted", "wifi": "wifi", "workflow": "flowchart",
+        "video": "video", "volume-2": "speaker.wave.2", "volume-x": "speaker.slash", "webhook": "point.3.filled.connected.trianglepath.dotted", "wifi": "wifi", "workflow": "flowchart",
         "x": "xmark", "zap": "bolt", "zoom-in": "plus.magnifyingglass", "zoom-out": "minus.magnifyingglass", "brand-apple": "apple.logo",
     ]
 

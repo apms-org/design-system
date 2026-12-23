@@ -1,4 +1,4 @@
-<!-- @dsCard group="Vault" height=100 -->
+<!-- @dsCard group="Vault" height=150 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>SelectionBar</title></head>
@@ -6,7 +6,8 @@
 <div id="root" style="padding:20px 8px"></div>
 <script>
 var A=window.APM,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{width:320}},h(A.SelectionBar,{count:3,onClear:function(){}})));
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h('div',{style:{width:320}},h(A.SelectionBar,{count:3,onClear:function(){}})),
+  h('div',{style:{height:44,padding:'0 12px'}},h(A.SelectionBar,{variant:'bar',count:3,detail:'24 MB',onClear:function(){},onSelectAll:function(){},actions:h(A.Button,{size:'sm',icon:'download'},'Export')}))));
 </script>
 </body>
 </html>

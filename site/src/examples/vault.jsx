@@ -192,7 +192,7 @@ export const notes = {
     dont: ["Recolor tiles per item or per brand.", "Point `src` at a remote favicon service or any URL APM did not fetch itself.", "Put a logo on a `solid` tile; the plate replaces it."]
   },
   SecretField: {
-    do: ["Keep every value of an item in one `FieldGroup`.", "Put a `StrengthMeter` under every password.", "Pair every copy with a `Toast`; secrets get the 30 second countdown."],
+    do: ["Keep every value of an item in one `FieldGroup`.", "Put a `StrengthMeter` under every password.", "Pair every copy with a `Toast`."],
     dont: ["Reveal secrets by default.", "Truncate a secret without a way to see all of it.", "Make read-only facts look copyable."]
   },
   TotpCode: {

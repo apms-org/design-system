@@ -1231,7 +1231,6 @@ export function ExtOptions_Security() {
     <Options sec="security">
       <OptHead title="Security">These follow your APM settings where they overlap.</OptHead>
       <Group>
-        <SettingRow title="Clear the clipboard after" description="Set in APM. Applies to passwords, keys and codes copied from the extension."><span className="mono">30s</span></SettingRow>
         <SettingRow title="Lock with APM" description="The extension locks the moment APM locks. This cannot be turned off."><Badge tone="neutral" icon="lock">Always</Badge></SettingRow>
         <SettingRow title="Lock APM when Chrome closes" description="Locks the vault when the last Chrome window closes."><Switch label="Lock APM when Chrome closes" /></SettingRow>
         <SettingRow title="Never fill on http:// pages" description="Unencrypted pages can be read on the network. Localhost is always allowed."><Switch defaultChecked label="Never fill on http:// pages" /></SettingRow>
@@ -1300,7 +1299,7 @@ export function ExtOptions_About() {
         <SettingRow title={<span className="mono">storage</span>} description="Keeps the pairing token, your extension settings and excluded sites." />
         <SettingRow title={<span className="mono">activeTab</span>} description="Lets the toolbar popup and shortcuts work on the page you are on." />
         <SettingRow title={<span className="mono">contextMenus</span>} description="Adds APM to the right-click menu on text fields." />
-        <SettingRow title={<span className="mono">offscreen, clipboardWrite, clipboardRead</span>} description="Copies secrets and clears the clipboard later, only if it still holds what APM copied." />
+        <SettingRow title={<span className="mono">offscreen, clipboardWrite</span>} description="Copies secrets." />
         <SettingRow title={<span className="mono">alarms</span>} description="Checks once a minute whether APM is running and locked." />
         <SettingRow title={<span className="mono">All sites</span>} description="Finds login forms so APM can fill them. Nothing on the page is sent anywhere but the APM app." />
         <SettingRow title={<span className="mono">127.0.0.1</span>} description="Talks to the APM app on this computer. No other host is contacted." />

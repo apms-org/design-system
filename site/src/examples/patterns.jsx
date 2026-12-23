@@ -92,12 +92,12 @@ export function Pattern_CliChip() {
 export function Pattern_SettingsPage() {
   return (
     <div className="pat-settings">
-      <PageHeader title="Developer" description="Put secrets into your shell as environment variables for one session, then wipe them. Nothing is written to disk.">
-        <Command cmd="pm inject" />
+      <PageHeader title="Maintenance" description="Check the vault for problems and clear out old versions of it.">
+        <Command cmd="pm cleanup" />
       </PageHeader>
-      <Card title="Command line" flush footNote={<Command cmd="which pm" />}>
-        <SettingRow icon="terminal" title="pm command" description="pm 12.0.0 at /usr/local/bin/pm."><Status tone="success">Up to date</Status></SettingRow>
-        <SettingRow title="Engine" description={<span className="mono-small">/Applications/APM.app/Contents/Resources/bin/pm</span>}><Status tone="success">Inside APM.app</Status></SettingRow>
+      <Card title="Vault check" flush actions={<Button size="sm" icon="refresh-cw">Check again</Button>}>
+        <SettingRow title="Items" description="No empty names, broken codes or missing spaces."><Status tone="success">No problems</Status></SettingRow>
+        <SettingRow title="History" description="Signatures match on all 24 saved versions on this Mac."><Status tone="success">Verified</Status></SettingRow>
       </Card>
     </div>
   );

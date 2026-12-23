@@ -10,12 +10,12 @@ var STEPS=['Password','Security','Spaces','Unlock','Create','Recovery'];
 function Demo(){
   var s=React.useState(1),i=s[0],set=s[1];
   return h(A.Wizard,{steps:STEPS.map(function(x,n){return {value:x,label:x,optional:n===5};}),value:STEPS[i],onStep:function(v){set(STEPS.indexOf(v));},note:'Everything stays on this Mac.',
-    title:'Choose how hard your key is to crack',description:'Argon2id makes every guess cost memory and time. More is safer and slower to unlock.',bodyKey:i,
+    title:'Choose your encryption level',description:'Every level is secure. Stronger ones are harder to crack but unlock more slowly.',bodyKey:i,
     footerStart:h(A.Button,{variant:'ghost',onClick:function(){set(Math.max(0,i-1));}},i===0?'Cancel':'Back'),
     footer:h(A.Button,{variant:'primary',iconRight:'arrow-right',onClick:function(){set(Math.min(5,i+1));}},i===5?'Finish':'Continue')},
-    h(A.ChoiceGroup,{columns:1,label:'Encryption profile'},
-      h(A.ChoiceTile,{variant:'list',icon:'shield',title:'Standard',description:'Fast unlocks on any machine.',selected:false}),
-      h(A.ChoiceTile,{variant:'list',icon:'shield-check',title:'Hardened',description:'Four times the memory cost. Recommended for this Mac.',selected:true})));
+    h(A.ChoiceGroup,{columns:1,compact:true,label:'Encryption level'},
+      h(A.ChoiceTile,{variant:'list',compact:true,title:'Standard',trailing:'Unlocks in about 0.2s',selected:false}),
+      h(A.ChoiceTile,{variant:'list',compact:true,title:'Hardened',badge:h(A.Badge,{size:'sm'},'Recommended'),trailing:'Unlocks in about 1s',selected:true})));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
 </script>

@@ -1,6 +1,6 @@
 import { Row, Stack, Grid } from "../lib/ui.jsx";
 
-const { Avatar, Badge, Callout, EmptyState, Progress, Toast, Button, Status, Meter, CodeBlock, StepList, Command, PageHeader, Card, SettingRow, KeyValueList, KeyValue, Select } = window.APM;
+const { Avatar, Badge, Callout, EmptyState, Progress, Toast, Button, Status, Meter, CodeBlock, StepList, Command, PageHeader, Card, SettingRow, KeyValueList, KeyValue, Select, Disclosure } = window.APM;
 const { useState } = React;
 
 export function Avatar_Sizes() {
@@ -105,7 +105,7 @@ export function Toast_Tones() {
 
 export function Toast_Countdown() {
   const [round, setRound] = useState(0);
-  return <Toast key={round} title="Copied password" countdown={30} onDone={() => setRound(round + 1)} />;
+  return <Toast key={round} title="Copied password" />;
 }
 
 export function Toast_Action() {
@@ -185,8 +185,8 @@ export function PageHeader_View() {
 export function Card_Settings() {
   return (
     <Stack width={600}>
-      <Card title="Clipboard" flush>
-        <SettingRow title="Clear clipboard" description="After you copy a secret. Only clears it if it still holds what APM copied."><Select size="sm" defaultValue="30" options={[{ value: "10", label: "After 10 seconds" }, { value: "30", label: "After 30 seconds" }, { value: "90", label: "After 90 seconds" }]} /></SettingRow>
+      <Card title="Items" flush>
+        <SettingRow title="Confirm before delete" description="Ask before an item moves to the Trash."><Switch defaultChecked /></SettingRow>
       </Card>
     </Stack>
   );
@@ -205,8 +205,21 @@ export function Card_Footer() {
 export function Card_Danger() {
   return (
     <Stack width={600}>
-      <Card danger title="Danger zone" flush>
-        <SettingRow danger icon="triangle-alert" title="Destroy this vault" description="Deletes vault.dat, its history snapshots and sessions from this Mac. There is no undo, and synced copies are not touched."><Button size="sm" variant="danger">Destroy vault</Button></SettingRow>
+      <Card danger flush>
+        <SettingRow danger title="Destroy this vault" description={<>Deletes the vault and all its saved versions from this Mac. There is no undo. <Button variant="link">Save a backup first</Button></>}><Button size="sm" variant="danger">Destroy vault…</Button></SettingRow>
+      </Card>
+    </Stack>
+  );
+}
+
+export function Disclosure_Card() {
+  return (
+    <Stack width={600}>
+      <Card title="Encryption" description="Hardened. Your vault unlocks in about 1s.">
+        <Disclosure summary="Argon2id · AES-256-GCM" defaultOpen>
+          <SettingRow title="Cipher" description="Both are equally secure. AES is faster on most computers."><Select size="sm" ariaLabel="Cipher" options={["AES-256-GCM", "XChaCha20-Poly1305"]} /></SettingRow>
+          <SettingRow title="Key derivation" description={<span className="mono-small">Argon2id | t=5 | 256 MiB | p=4 | 32-byte salt</span>}><Button size="sm">Custom profile…</Button></SettingRow>
+        </Disclosure>
       </Card>
     </Stack>
   );
@@ -235,7 +248,7 @@ export const specs = {
   EmptyState_Trash: { caption: "One sentence, no action when there is nothing to do.", span: "half", height: 240 },
   Progress_Tones: { caption: "A thin 4px bar. Determinate for known work, `indeterminate` when the end is unknown." },
   Toast_Tones: { caption: "Past tense titles. Success, neutral and danger.", span: "half", height: 220 },
-  Toast_Countdown: { caption: "Secrets pass `countdown`: the ring drains as the clipboard timer runs.", span: "half", height: 220 },
+  Toast_Countdown: { caption: "Every copy is confirmed.", span: "half", height: 220 },
   Toast_Action: { caption: "An undo action for reversible changes.", span: "half" },
   Status_Tones: { caption: "A dot and a word. `pulse` only while something waits for you." },
   Meter_Scores: { caption: "Watchtower's vault health. The tone follows the score; the arc fills when it mounts." },
@@ -247,6 +260,7 @@ export const specs = {
   Card_Settings: { caption: "`flush` runs `SettingRow`s edge to edge, with a hairline between each.", span: "half", height: 240 },
   Card_Footer: { caption: "`footNote` for the fine print or the `pm` command, `footer` for the card's buttons.", span: "half", height: 240 },
   Card_Danger: { caption: "`danger` for destructive work, once per page: Settings, Maintenance.", height: 220 },
+  Disclosure_Card: { caption: "As a card's last child it fills the bottom edge. `summary` says what is in use without opening it.", height: 380 },
   KeyValue_Commit: { caption: "Read-only facts. `mono` for hashes and IDs, `copy` for values you paste elsewhere.", height: 260 }
 };
 
@@ -266,6 +280,10 @@ export const notes = {
   Card: {
     do: ["Title it with a noun.", "Put the cost of a change in `footNote` and the buttons in `footer`."],
     dont: ["Nest cards.", "Use `danger` for anything that can be undone."]
+  },
+  Disclosure: {
+    do: ["Keep the common choice outside and the parameters inside.", "Say what is in use in `summary`."],
+    dont: ["Hide a warning or the cost of a change in it.", "Nest one in another."]
   },
   PageHeader: {
     do: ["Use one per page, above everything.", "Say in one sentence what the page controls."],
@@ -296,7 +314,7 @@ export const notes = {
     dont: ["Show a bar for work under half a second.", "Use it as a decorative divider."]
   },
   Toast: {
-    do: ["Show one after every copy, save and delete.", "Match the clipboard countdown to the real wipe time."],
+    do: ["Show one after every copy, save and delete."],
     dont: ["Stack toasts; a new one replaces the old.", "Put long explanations in a toast."]
   }
 };

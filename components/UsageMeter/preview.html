@@ -1,4 +1,4 @@
-<!-- @dsCard group="Media" height=220 -->
+<!-- @dsCard group="Media" height=340 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>UsageMeter</title></head>
@@ -9,7 +9,8 @@ var A=window.APM,h=React.createElement,MB=1048576;
 ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
   h(A.UsageMeter,{used:212*MB,quota:500*MB}),
   h(A.UsageMeter,{used:476*MB,quota:500*MB}),
-  h(A.UsageMeter,{used:500*MB,quota:500*MB})));
+  h(A.UsageMeter,{used:500*MB,quota:500*MB}),
+  h(A.UsageMeter,{layout:'inline',used:476*MB,quota:500*MB})));
 </script>
 </body>
 </html>

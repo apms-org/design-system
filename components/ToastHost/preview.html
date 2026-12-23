@@ -11,7 +11,7 @@ function Demo(){
   var push=function(t){n.current++;s[1](Object.assign({key:n.current},t));};
   return h(React.Fragment,null,
     h('div',{style:{display:'flex',gap:8,padding:12}},
-      h(A.Button,{size:'sm',icon:'copy',onClick:function(){push({title:'Copied password',countdown:30});}},'Copy password'),
+      h(A.Button,{size:'sm',icon:'copy',onClick:function(){push({title:'Copied password'});}},'Copy password'),
       h(A.Button,{size:'sm',onClick:function(){push({title:'Moved to Trash',tone:'neutral',icon:'trash-2'});}},'Delete')),
     h(A.ToastHost,{toast:s[0],placement:'contained',onClear:function(){s[1](null);}}));
 }

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Media" height=120 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Waveform</title></head>
+<body>
+<div id="root" style="height:80px;padding:20px 24px;max-width:560px"></div>
+<script>
+var A=window.APM,h=React.createElement,none=function(){};
+var peaks=Array.from({length:120},function(_,i){return Math.abs(Math.sin(i*.31)*Math.cos(i*.07))*.8+.12;});
+ReactDOM.createRoot(document.getElementById('root')).render(h(A.Waveform,{peaks:peaks,progress:.38}));
+</script>
+</body>
+</html>

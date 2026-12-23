@@ -58,9 +58,6 @@ export function SettingRow_Group() {
         <SettingRow icon="clock" title="Lock after" description="Locks when the vault is idle.">
           <Select size="sm" defaultValue="15 minutes" options={["5 minutes", "15 minutes", "1 hour", "Never"]} />
         </SettingRow>
-        <SettingRow icon="timer" title="Clear clipboard" description="Copied secrets are wiped after this long.">
-          <SegmentedControl label="Clear clipboard" options={["15s", "30s", "60s"]} defaultValue="30s" />
-        </SettingRow>
       </FieldGroup>
     </Stack>
   );
